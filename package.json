@@ -1,7 +1,7 @@
 {
   "name": "9s-web",
   "version": "1.0.0",
-  "description": "Web de 9's: páginas web y sistemas a tu medida. Sitio estático sin dependencias.",
+  "description": "Web de 9’s: diseño web y sistemas a medida para negocios. Sitio estático sin dependencias.",
   "private": true,
   "license": "MIT",
   "type": "module",

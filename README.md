@@ -1,6 +1,6 @@
-# 9's — Páginas web y sistemas a tu medida
+# 9’s — Diseño web y sistemas a medida
 
-Web corporativa de **9's**, un equipo que programa páginas web de todo tipo: desde una landing sencilla hasta sistemas profesionales con reservas, pagos y panel de administración. Sitio estático (HTML, CSS y JavaScript puro), sin frameworks y sin dependencias, con la mascota **Debug**, un mapache programador.
+Web comercial de **9’s**, un equipo que diseña y desarrolla páginas web, sistemas de reservas, catálogos, tiendas online y herramientas de gestión para negocios. Trabajamos online con clientes de Barcelona y de otras zonas. Sitio estático (HTML, CSS y JavaScript puro), sin frameworks y sin dependencias, con la mascota **Debug**, un mapache programador.
 
 ## El problema que resolví
 
@@ -8,14 +8,15 @@ Un equipo de desarrollo necesita una web que **explique qué hace, enseñe lo qu
 
 ## Qué hice
 
-- **Diseño oscuro estilo "HUD" cromado**: rejilla fina de fondo, piezas de cromo y cristal, textos en monoespaciada y titular con la palabra clave recuadrada.
-- **Inicio con la mascota** sobre una peana plateada que sigue el cursor, y un recuadro donde se escribe código en tiempo real.
-- **Servicios en tres tamaños** (web sencilla, profesional y sistema a medida), con una tarjeta por servicio.
-- **"Lo que podemos construir para ti"**: cuatro ideas de proyecto de ejemplo. Al pulsar una, se abre WhatsApp con un mensaje listo sobre ese proyecto.
-- **Barra de presupuesto (90 € – 1200 €)**: el cliente mueve la barra, describe lo que quiere y ve una **vista previa del mensaje** antes de enviarlo por WhatsApp.
-- **Proceso en formato `git log`**, preguntas frecuentes (acordeón accesible) y página **404** propia.
-- **Adaptado a móvil**: menú desplegable, botones táctiles grandes, botón flotante de WhatsApp que aparece al hacer scroll y respeto de las zonas seguras de iPhone.
-- **Accesible**: HTML semántico, foco visible, `aria-*` en menú y controles, soporte de `prefers-reduced-motion`.
+- **Diseño oscuro estilo terminal / "HUD" cromado**: rejilla fina de fondo, piezas de cromo y cristal, textos en monoespaciada.
+- **Primera pantalla clara**: título, texto breve y dos botones (*Cuéntanos tu idea* → formulario, *Ver trabajos* → proyectos publicados), con Debug sobre su peana y el recuadro de código.
+- **Servicios en cuatro tarjetas** (web informativa, citas por WhatsApp, reservas online, tienda y sistemas a medida): para quién es, qué puede incluir y un botón que deja el servicio seleccionado en el formulario.
+- **Trabajos publicados** con capturas reales (Tattoo Reys y Nayam) y enlace *Ver web*.
+- **Qué podemos montar para tu negocio**: seis sectores con funciones concretas. El botón rellena una idea de partida en el formulario si está vacío.
+- **Cómo trabajamos** en formato `git log`, **preguntas frecuentes** (acordeón accesible) y página **404** propia.
+- **Formulario breve → WhatsApp**: negocio, servicio (incluye «Aún no lo sé»), qué quiere conseguir y presupuesto opcional. Muestra una vista previa y abre `wa.me` con el mensaje preparado.
+- **Adaptado a móvil**: menú desplegable (se cierra con Esc), botón flotante de WhatsApp siempre visible en móvil (se aparta mientras el formulario está en pantalla) y zonas seguras de iPhone.
+- **Accesible**: enlace «Saltar al contenido», HTML semántico, foco visible, `aria-*` en menú y formulario y soporte de `prefers-reduced-motion` (sin escritura animada, sin giro ni movimiento del mapache).
 
 ## Estructura
 
@@ -28,9 +29,10 @@ Un equipo de desarrollo necesita una web que **explique qué hace, enseñe lo qu
 │   └── styles.css        # Estilos
 ├── js/
 │   ├── boot.js           # Marca "con JS" antes de pintar (archivo externo por la CSP)
-│   ├── app.js            # Interacciones, presupuesto y envío a WhatsApp
+│   ├── app.js            # Interacciones, formulario y envío a WhatsApp
 │   └── count.js          # GoatCounter (estadísticas de visitas), alojado en el repo
-├── img/                  # Mapache Debug y favicon
+├── img/                  # Mapache Debug, favicon, og.png (vista previa al compartir)
+│   └── trabajos/         # Capturas de los proyectos publicados
 ├── fonts/                # Inter Tight y JetBrains Mono (SIL OFL)
 ├── scripts/
 │   ├── serve.mjs         # Servidor local sin dependencias
@@ -51,9 +53,12 @@ Un equipo de desarrollo necesita una web que **explique qué hace, enseñe lo qu
 const CONTACT = {
   whatsapp: '34662925875',   // código de país + número, solo dígitos
   email: '',                 // opcional: aparece en el pie de página
+  legal: [],                 // opcional: [{ label: 'Aviso legal', href: 'aviso-legal/' }, …]
 };
-const BUDGET = { min: 90, max: 1200, start: 300, currency: '€', quick: [90, 150, 300, 600, 1200] };
+const SERVICES = { … };      // servicios del formulario y cómo se nombran en el mensaje
 ```
+
+Para añadir un trabajo publicado, copia un `<article class="work">` en `index.html` y guarda su captura (1280×800) en `img/trabajos/`.
 
 ## Estadísticas de visitas (GoatCounter)
 
