@@ -5,14 +5,24 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://9-s.goatcounter.com; font-src 'self'; connect-src 'self' https://9-s.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>9's — Páginas web y sistemas a tu medida</title>
-<meta name="description" content="9's es un equipo que programa páginas web de todo tipo: desde landings sencillas hasta sistemas profesionales con reservas, pagos y panel de administración.">
+<title>9’s | Diseño web y sistemas a medida para negocios</title>
+<meta name="description" content="Diseñamos páginas web y sistemas a medida para negocios: webs informativas, citas por WhatsApp, reservas online, tiendas y paneles de gestión. Trabajamos online con clientes de Barcelona y de otras zonas.">
+<link rel="canonical" href="https://webbuild.daylli9s.site/">
 <meta name="theme-color" content="#0a0b0d">
 <meta property="og:type" content="website">
-<meta property="og:title" content="9's — Páginas web y sistemas a tu medida">
-<meta property="og:description" content="Desde una página sencilla hasta sistemas con reservas, pagos y panel de administración.">
-<meta property="og:image" content="img/hero.png">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="9’s">
+<meta property="og:url" content="https://webbuild.daylli9s.site/">
+<meta property="og:title" content="9’s | Diseño web y sistemas a medida para negocios">
+<meta property="og:description" content="Webs para presentar tus servicios, recibir citas por WhatsApp o gestionar reservas, pedidos y cobros desde tu propio panel.">
+<meta property="og:image" content="https://webbuild.daylli9s.site/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="9’s · Páginas web y sistemas a medida para tu negocio, con Debug, el mapache de 9’s">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="9’s | Diseño web y sistemas a medida para negocios">
+<meta name="twitter:description" content="Webs para presentar tus servicios, recibir citas por WhatsApp o gestionar reservas, pedidos y cobros desde tu propio panel.">
+<meta name="twitter:image" content="https://webbuild.daylli9s.site/img/og.png">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/styles.css">
@@ -20,322 +30,416 @@
 </head>
 <body>
 
+<a class="skip" href="#contenido">Saltar al contenido</a>
 <div class="bg-grid" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
 
 <header class="nav" id="top">
   <div class="wrap nav__in">
-    <a class="logo" href="#top" aria-label="9's, inicio">
+    <a class="logo" href="#top" aria-label="9’s, inicio">
       <img src="img/h_neutral.png" alt="" width="38" height="32">
-      <span>9's</span>
+      <span>9’s</span>
     </a>
     <nav class="nav__links" id="navLinks" aria-label="Principal">
       <a href="#servicios">Servicios</a>
-      <a href="#ejemplos">Ejemplos</a>
-      <a href="#proceso">Proceso</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#proceso">Cómo trabajamos</a>
       <a href="#faq">Preguntas</a>
-      <a class="btn btn--sm" href="#contacto">Presupuesto</a>
+      <a class="btn btn--sm" href="#contacto">Contacto</a>
     </nav>
-    <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><i></i><i></i></button>
+    <button class="nav__burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><i></i><i></i></button>
   </div>
 </header>
 
-<main>
+<main id="contenido" tabindex="-1">
 
 <!-- ============ HERO ============ -->
-<section class="hero">
+<section class="hero" aria-labelledby="heroTitle">
   <div class="wrap hero__frame">
 
-    <div class="codebox" aria-label="Fragmento de código decorativo">
-      <p class="codebox__label">// 9's · mapache.js</p>
-      <pre class="code"><code id="typed"></code><b class="caret"></b></pre>
-    </div>
-
-    <div class="pedestal" id="pedestal">
-      <i class="pedestal__glow" aria-hidden="true"></i>
-      <i class="pedestal__plate" aria-hidden="true"></i>
-      <i class="pedestal__floor" aria-hidden="true"></i>
-      <img class="hero-raccoon" id="heroRaccoon" src="img/hero.png" alt="Debug, el mapache mascota de 9's, sentado y con cara de pocos amigos" width="729" height="916">
-      <div class="bubble" id="bubble" role="status" aria-live="off">// compilando café…</div>
-    </div>
-
-    <div class="hero__title">
-      <p class="mono-label">[ de una página a un sistema completo ]</p>
-      <h1>Webs que<br><span class="boxed">funcionan</span>.</h1>
-    </div>
-
-    <div class="hero__side">
-      <p>Somos <strong>9's</strong>: programamos páginas web de todo tipo, desde una landing sencilla hasta sistemas con <strong>reservas, pagos y panel de administración</strong>.</p>
+    <div class="hero__copy">
+      <p class="mono-label">[ diseño web · sistemas a medida ]</p>
+      <h1 id="heroTitle">Páginas web y sistemas <span class="boxed">a medida</span> para tu negocio</h1>
+      <p class="hero__lead">Diseñamos webs para presentar tus servicios, recibir reservas por WhatsApp o gestionar citas, pedidos y cobros desde tu propio panel.</p>
       <div class="hero__cta">
-        <a class="btn" href="#contacto">Calcular mi presupuesto <span aria-hidden="true">→</span></a>
-        <a class="scroll-btn" href="#servicios" aria-label="Ir a servicios">↓</a>
+        <a class="btn" href="#contacto">Cuéntanos tu idea <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="#trabajos">Ver trabajos</a>
       </div>
-      <p class="mono-label mono-label--dim">Diseño propio · Responsive · Soporte</p>
+      <p class="mono-label mono-label--dim">Trabajamos online · Barcelona y otras zonas</p>
+    </div>
+
+    <div class="hero__art">
+      <div class="pedestal" id="pedestal">
+        <i class="pedestal__glow" aria-hidden="true"></i>
+        <i class="pedestal__plate" aria-hidden="true"></i>
+        <i class="pedestal__floor" aria-hidden="true"></i>
+        <img class="hero-raccoon" id="heroRaccoon" src="img/hero.png" alt="Debug, el mapache mascota de 9’s, sentado y con cara de pocos amigos" width="729" height="916">
+        <div class="bubble" id="bubble" aria-hidden="true">// compilando café…</div>
+      </div>
+
+      <div class="codebox" aria-hidden="true">
+        <p class="codebox__label">// 9’s · mapache.js</p>
+        <pre class="code"><code id="typed"></code><b class="caret"></b></pre>
+      </div>
     </div>
 
   </div>
 </section>
 
 <!-- ============ SERVICIOS ============ -->
-<section class="sec" id="servicios">
+<section class="sec" id="servicios" aria-labelledby="servTitle">
   <div class="wrap">
     <header class="sec__head rv">
       <p class="eyebrow">01 — Servicios</p>
-      <h2>Elige el tamaño.<br><span class="dim">Nosotros hacemos el resto.</span></h2>
-      <p class="sub">Desde lo más simple hasta un sistema a la medida de tu negocio. Si no encaja en ninguna caja, lo diseñamos desde cero.</p>
+      <h2 id="servTitle">Qué podemos hacer<br><span class="dim">por tu negocio.</span></h2>
+      <p class="sub">Cuatro formas de empezar. Si no sabes cuál encaja contigo, cuéntanos cómo trabajas y te orientamos.</p>
     </header>
 
     <div class="cards">
       <article class="card rv">
-        <img class="card__sprite" src="img/idle.png" alt="" aria-hidden="true" width="143" height="143">
-        <p class="card__tag">01 / básica</p>
-        <h3>Web sencilla</h3>
-        <p class="card__for">Para presentarte en internet, rápido y bien hecho.</p>
+        <img class="card__sprite" src="img/idle.png" alt="" width="143" height="143">
+        <p class="card__tag">01 / presentación</p>
+        <h3>Web informativa</h3>
+        <p class="card__for"><span class="card__label">Para quién</span> Para negocios que quieren enseñar quiénes son, qué servicios ofrecen y cómo encontrarlos.</p>
+        <p class="card__label">Puede incluir</p>
         <ul class="list">
-          <li>Una página o pocas secciones</li>
-          <li>Diseño adaptable a móvil</li>
-          <li>Botón de WhatsApp y formulario</li>
-          <li>Te ayudamos con dominio y hosting</li>
+          <li>Presentación del negocio y sus servicios</li>
+          <li>Fotos y horarios</li>
+          <li>Mapa y cómo llegar</li>
+          <li>Contacto y botón de WhatsApp</li>
         </ul>
-        <button class="card__link wa-go" type="button" data-msg="una web sencilla (una página o pocas secciones)">Pedir por WhatsApp <span aria-hidden="true">→</span></button>
+        <p class="card__note">Sin cuota mensual de mantenimiento de 9’s.</p>
+        <a class="card__link pick" href="#contacto" data-service="informativa">Quiero una web informativa <span aria-hidden="true">→</span></a>
       </article>
 
       <article class="card card--pop rv d1">
-        <span class="card__ribbon">el más pedido</span>
-        <img class="card__sprite" src="img/typing.png" alt="" aria-hidden="true" width="185" height="126">
-        <p class="card__tag">02 / profesional</p>
-        <h3>Web profesional</h3>
-        <p class="card__for">Para negocios que quieren verse serios y vender más.</p>
+        <span class="card__ribbon">recomendada si ya citas por WhatsApp</span>
+        <img class="card__sprite" src="img/typing.png" alt="" width="185" height="126">
+        <p class="card__tag">02 / citas por WhatsApp</p>
+        <h3>Web con citas por WhatsApp</h3>
+        <p class="card__for"><span class="card__label">Para quién</span> Para negocios que ya gestionan sus citas por WhatsApp. Es la opción que solemos recomendar en ese caso.</p>
+        <p class="card__label">Puede incluir</p>
         <ul class="list">
-          <li>Varias páginas con identidad propia</li>
-          <li>Blog o noticias que tú mismo editas</li>
-          <li>SEO para que te encuentren en Google</li>
-          <li>Animaciones, mapas e integraciones</li>
+          <li>Servicios y precios, si quieres mostrarlos</li>
+          <li>Fotos y horarios</li>
+          <li>Botón para pedir cita por WhatsApp desde la web</li>
+          <li>Tú recibes el mensaje y confirmas la hora</li>
         </ul>
-        <button class="card__link wa-go" type="button" data-msg="una web profesional (varias páginas, blog, SEO)">Pedir por WhatsApp <span aria-hidden="true">→</span></button>
+        <p class="card__note">Sin cuota mensual de mantenimiento de 9’s.</p>
+        <a class="card__link pick" href="#contacto" data-service="whatsapp">Quiero una web con WhatsApp <span aria-hidden="true">→</span></a>
       </article>
 
-      <article class="card rv d2">
-        <img class="card__sprite" src="img/coffee.png" alt="" aria-hidden="true" width="178" height="125">
-        <p class="card__tag">03 / sistema completo</p>
-        <h3>Sistema a medida</h3>
-        <p class="card__for">Para automatizar tu negocio: menos mensajes, más control.</p>
+      <article class="card rv">
+        <img class="card__sprite" src="img/coffee.png" alt="" width="178" height="125">
+        <p class="card__tag">03 / agenda online</p>
+        <h3>Web con reservas online</h3>
+        <p class="card__for"><span class="card__label">Para quién</span> Para negocios que quieren que sus clientes reserven solos, a cualquier hora.</p>
+        <p class="card__label">Puede incluir</p>
         <ul class="list">
-          <li>Reservas online con calendario</li>
-          <li>Pagos en línea y cuentas de usuario</li>
-          <li>Panel de administración propio</li>
-          <li>Avisos por correo y conexión con otras apps</li>
+          <li>El cliente elige servicio, fecha y hora según tu disponibilidad</li>
+          <li>Panel para gestionar citas, horarios y bloqueos</li>
+          <li>Recordatorios, señales y pagos online, según el proyecto</li>
         </ul>
-        <button class="card__link wa-go" type="button" data-msg="un sistema a medida (reservas, pagos y panel de administración)">Pedir por WhatsApp <span aria-hidden="true">→</span></button>
+        <p class="card__note">Incluye un plan mensual de mantenimiento.</p>
+        <a class="card__link pick" href="#contacto" data-service="reservas">Quiero reservas online <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card rv d1">
+        <img class="card__sprite" src="img/box.png" alt="" width="134" height="131">
+        <p class="card__tag">04 / tienda y sistemas</p>
+        <h3>Tienda online y sistemas a medida</h3>
+        <p class="card__for"><span class="card__label">Para quién</span> Para negocios que venden productos o necesitan una herramienta propia.</p>
+        <p class="card__label">Puede incluir</p>
+        <ul class="list">
+          <li>Catálogo con pedidos por WhatsApp</li>
+          <li>Tienda con carrito y pagos online</li>
+          <li>Panel de pedidos, productos, clientes y estadísticas</li>
+          <li>Herramientas internas, TPV e integraciones de cobro</li>
+        </ul>
+        <p class="card__note">Las funciones y el mantenimiento se definen en la propuesta.</p>
+        <a class="card__link pick" href="#contacto" data-service="tienda">Quiero una tienda o un sistema <span aria-hidden="true">→</span></a>
       </article>
     </div>
 
-    <aside class="wide rv">
-      <img src="img/box.png" alt="" aria-hidden="true" width="134" height="131">
+    <aside class="wide rv" aria-labelledby="clearTitle">
+      <img src="img/laptop2.png" alt="" width="134" height="131">
       <div>
-        <h3>¿Algo que no está en la lista?</h3>
-        <p>Cotizadores, portales de clientes, catálogos, plataformas de cursos, sistemas internos… Cuéntanos qué necesitas y lo programamos.</p>
+        <h3 id="clearTitle">Todo claro desde la propuesta</h3>
+        <p>En cada propuesta detallamos qué incluye la web y qué va aparte: dominio, alojamiento, servicios externos y mantenimiento. Así sabes qué pagas, a quién y cada cuánto.</p>
       </div>
-      <button class="btn btn--ghost wa-go" type="button" data-msg="un proyecto distinto a los de la lista">Contarles mi idea</button>
+      <a class="btn btn--ghost pick" href="#contacto" data-service="nose">Aún no sé qué necesito</a>
     </aside>
   </div>
 </section>
 
-<!-- ============ EJEMPLOS ============ -->
-<section class="sec sec--band" id="ejemplos">
+<!-- ============ TRABAJOS ============ -->
+<section class="sec sec--band" id="trabajos" aria-labelledby="worksTitle">
   <div class="wrap">
     <header class="sec__head rv">
-      <p class="eyebrow">02 — Ideas de proyecto</p>
-      <h2>Lo que podemos<br><span class="dim">construir para ti.</span></h2>
-      <p class="sub">Conceptos de ejemplo para que imagines tu proyecto. No son clientes reales: son puntos de partida que adaptamos a tu negocio. Toca el que te guste y me escribes directo por WhatsApp.</p>
+      <p class="eyebrow">02 — Trabajos</p>
+      <h2 id="worksTitle">Trabajos<br><span class="dim">publicados.</span></h2>
+      <p class="sub">Webs que hemos diseñado y desarrollado y que ya están en marcha. Puedes visitarlas.</p>
     </header>
 
-    <div class="ideas">
-      <article class="idea rv tint-1">
-        <div class="mock" aria-hidden="true">
-          <div class="mock__bar"><i></i><i></i><i></i></div>
-          <div class="mock__body">
-            <div class="mock__hero"><b></b><span></span><em></em></div>
-            <div class="mock__grid"><i></i><i></i><i></i></div>
-          </div>
+    <div class="works">
+      <article class="work rv">
+        <a class="work__shot" href="https://tattooreys.eu/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+          <img src="img/trabajos/tattooreys.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async">
+        </a>
+        <div class="work__body">
+          <p class="work__tag">estudio de tatuajes · L’Hospitalet de Llobregat</p>
+          <h3>Tattoo Reys Studio</h3>
+          <p class="work__desc">Web de un estudio de tatuajes con contacto por WhatsApp y acceso a sus redes.</p>
+          <ul class="list list--sm">
+            <li>Galería de trabajos por estilo</li>
+            <li>Reserva de cita y presupuesto por WhatsApp</li>
+            <li>Servicios, ubicación y enlaces a sus redes</li>
+          </ul>
+          <a class="btn btn--sm" href="https://tattooreys.eu/" target="_blank" rel="noopener noreferrer">Ver web <span class="sr">de Tattoo Reys (se abre en una pestaña nueva)</span><span aria-hidden="true">↗</span></a>
         </div>
-        <p class="idea__tag">reservas</p>
-        <h3>Barbería o salón</h3>
-        <p>Los clientes eligen servicio, día y hora desde el celular. Tú ves la agenda del día y reduces los mensajes de "¿tienes espacio?".</p>
-        <button class="idea__btn wa-go" type="button" data-msg="una web para una barbería o salón con reservas online y panel de agenda">Quiero algo así <span aria-hidden="true">→</span></button>
       </article>
 
-      <article class="idea rv tint-2 d1">
-        <div class="mock" aria-hidden="true">
-          <div class="mock__bar"><i></i><i></i><i></i></div>
-          <div class="mock__body">
-            <div class="mock__hero"><b></b><span></span><em></em></div>
-            <div class="mock__grid"><i></i><i></i><i></i></div>
-          </div>
+      <article class="work rv d1">
+        <a class="work__shot" href="https://nayam.site/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+          <img src="img/trabajos/nayam.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async">
+        </a>
+        <div class="work__body">
+          <p class="work__tag">restaurante · Poblenou, Barcelona</p>
+          <h3>Nayam</h3>
+          <p class="work__desc">Web de un restaurante de brunch, comidas y cenas, en español e inglés.</p>
+          <ul class="list list--sm">
+            <li>Carta por categorías, con fotos y precios</li>
+            <li>Reserva de mesa por WhatsApp con día, hora y personas</li>
+            <li>Vídeos de TikTok, reseñas de Google, horarios y ubicación</li>
+          </ul>
+          <a class="btn btn--sm" href="https://nayam.site/" target="_blank" rel="noopener noreferrer">Ver web <span class="sr">de Nayam (se abre en una pestaña nueva)</span><span aria-hidden="true">↗</span></a>
         </div>
-        <p class="idea__tag">tienda</p>
-        <h3>Tienda online</h3>
-        <p>Catálogo, carrito y pagos en línea. Con panel para subir productos, ver pedidos y llevar el control de tu inventario.</p>
-        <button class="idea__btn wa-go" type="button" data-msg="una tienda online con catálogo, pagos en línea y panel de administración">Quiero algo así <span aria-hidden="true">→</span></button>
-      </article>
-
-      <article class="idea rv tint-3 d2">
-        <div class="mock" aria-hidden="true">
-          <div class="mock__bar"><i></i><i></i><i></i></div>
-          <div class="mock__body">
-            <div class="mock__hero"><b></b><span></span><em></em></div>
-            <div class="mock__grid"><i></i><i></i><i></i></div>
-          </div>
-        </div>
-        <p class="idea__tag">restaurante</p>
-        <h3>Carta digital y mesas</h3>
-        <p>Menú que se actualiza solo, reservas de mesa con aviso por correo y una página bonita que se ve bien en cualquier pantalla.</p>
-        <button class="idea__btn wa-go" type="button" data-msg="una web para un restaurante con carta digital y reservas de mesa">Quiero algo así <span aria-hidden="true">→</span></button>
-      </article>
-
-      <article class="idea rv tint-4 d3">
-        <div class="mock" aria-hidden="true">
-          <div class="mock__bar"><i></i><i></i><i></i></div>
-          <div class="mock__body">
-            <div class="mock__hero"><b></b><span></span><em></em></div>
-            <div class="mock__grid"><i></i><i></i><i></i></div>
-          </div>
-        </div>
-        <p class="idea__tag">servicios</p>
-        <h3>Consultorio o academia</h3>
-        <p>Citas o clases con recordatorios, cuentas para tus clientes y un panel para gestionar horarios, cupos y pagos.</p>
-        <button class="idea__btn wa-go" type="button" data-msg="un sistema de citas o clases con cuentas de usuario, recordatorios y pagos">Quiero algo así <span aria-hidden="true">→</span></button>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ============ PROCESO ============ -->
-<section class="sec" id="proceso">
+<!-- ============ IDEAS POR NEGOCIO ============ -->
+<section class="sec" id="ejemplos" aria-labelledby="ideasTitle">
+  <div class="wrap">
+    <header class="sec__head rv">
+      <p class="eyebrow">03 — Por tipo de negocio</p>
+      <h2 id="ideasTitle">Qué podemos montar<br><span class="dim">para tu negocio.</span></h2>
+      <p class="sub">Ejemplos de funciones que podemos construir según el sector. Elegimos contigo las que tienen sentido para tu caso.</p>
+    </header>
+
+    <div class="ideas">
+      <article class="idea rv tint-1">
+        <div class="mock" aria-hidden="true"><div class="mock__bar"><i></i><i></i><i></i></div><div class="mock__body"><div class="mock__hero"><b></b><span></span><em></em></div><div class="mock__grid"><i></i><i></i><i></i></div></div></div>
+        <p class="idea__tag">restauración</p>
+        <h3>Restaurantes y cafeterías</h3>
+        <ul class="list list--sm">
+          <li>Carta digital</li>
+          <li>QR para las mesas</li>
+          <li>Reservas y pedidos</li>
+        </ul>
+        <a class="idea__btn pick" href="#contacto" data-idea="tener una web para mi restaurante o cafetería con carta digital, QR para las mesas, reservas y pedidos">Quiero algo así <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="idea rv tint-2 d1">
+        <div class="mock" aria-hidden="true"><div class="mock__bar"><i></i><i></i><i></i></div><div class="mock__body"><div class="mock__hero"><b></b><span></span><em></em></div><div class="mock__grid"><i></i><i></i><i></i></div></div></div>
+        <p class="idea__tag">belleza</p>
+        <h3>Barberías y peluquerías</h3>
+        <ul class="list list--sm">
+          <li>Servicios y precios</li>
+          <li>Galería de trabajos</li>
+          <li>Citas por WhatsApp o agenda online por profesional</li>
+        </ul>
+        <a class="idea__btn pick" href="#contacto" data-idea="tener una web para mi barbería o peluquería con servicios, precios, galería y citas">Quiero algo así <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="idea rv tint-3 d2">
+        <div class="mock" aria-hidden="true"><div class="mock__bar"><i></i><i></i><i></i></div><div class="mock__body"><div class="mock__hero"><b></b><span></span><em></em></div><div class="mock__grid"><i></i><i></i><i></i></div></div></div>
+        <p class="idea__tag">tatuaje</p>
+        <h3>Estudios de tatuajes</h3>
+        <ul class="list list--sm">
+          <li>Galería de trabajos</li>
+          <li>Solicitud de cita</li>
+          <li>Botón de WhatsApp para hablar del diseño</li>
+        </ul>
+        <a class="idea__btn pick" href="#contacto" data-idea="tener una web para mi estudio de tatuajes con galería, solicitud de cita y WhatsApp para hablar del diseño">Quiero algo así <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="idea rv tint-4">
+        <div class="mock" aria-hidden="true"><div class="mock__bar"><i></i><i></i><i></i></div><div class="mock__body"><div class="mock__hero"><b></b><span></span><em></em></div><div class="mock__grid"><i></i><i></i><i></i></div></div></div>
+        <p class="idea__tag">comercio</p>
+        <h3>Tiendas</h3>
+        <ul class="list list--sm">
+          <li>Catálogo de productos</li>
+          <li>Pedidos por WhatsApp o carrito con pagos online</li>
+          <li>Gestión de stock si el proyecto lo requiere</li>
+        </ul>
+        <a class="idea__btn pick" href="#contacto" data-idea="vender mis productos online con un catálogo y pedidos por WhatsApp o carrito con pagos">Quiero algo así <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="idea rv tint-5 d1">
+        <div class="mock" aria-hidden="true"><div class="mock__bar"><i></i><i></i><i></i></div><div class="mock__body"><div class="mock__hero"><b></b><span></span><em></em></div><div class="mock__grid"><i></i><i></i><i></i></div></div></div>
+        <p class="idea__tag">servicios profesionales</p>
+        <h3>Gestorías y despachos</h3>
+        <ul class="list list--sm">
+          <li>Páginas de servicios</li>
+          <li>Solicitudes de presupuesto y agenda de citas</li>
+          <li>Portal de clientes, si lo necesitas</li>
+        </ul>
+        <a class="idea__btn pick" href="#contacto" data-idea="tener una web para mi gestoría o despacho con servicios, solicitudes de presupuesto y agenda de citas">Quiero algo así <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="idea rv tint-6 d2">
+        <div class="mock" aria-hidden="true"><div class="mock__bar"><i></i><i></i><i></i></div><div class="mock__body"><div class="mock__hero"><b></b><span></span><em></em></div><div class="mock__grid"><i></i><i></i><i></i></div></div></div>
+        <p class="idea__tag">formación</p>
+        <h3>Academias y centros de formación</h3>
+        <ul class="list list--sm">
+          <li>Horarios e inscripciones</li>
+          <li>Plazas disponibles</li>
+          <li>Pagos, según el proyecto</li>
+        </ul>
+        <a class="idea__btn pick" href="#contacto" data-idea="tener una web para mi academia con horarios, inscripciones y plazas disponibles">Quiero algo así <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CÓMO TRABAJAMOS ============ -->
+<section class="sec sec--band" id="proceso" aria-labelledby="procTitle">
   <div class="wrap process">
     <header class="sec__head process__head rv">
-      <p class="eyebrow">03 — Proceso</p>
-      <h2>Cómo trabajamos,<br><span class="dim">en formato <code>git log</code>.</span></h2>
-      <p class="sub">Sin sorpresas: ves avances en cada paso y apruebas antes de seguir.</p>
-      <img class="process__sprite" src="img/stretch.png" alt="" aria-hidden="true">
+      <p class="eyebrow">04 — Cómo trabajamos</p>
+      <h2 id="procTitle">Cómo trabajamos,<br><span class="dim">en formato <code>git log</code>.</span></h2>
+      <p class="sub">Cuatro pasos, sin sorpresas: ves avances y revisamos contigo antes de publicar.</p>
+      <img class="process__sprite" src="img/stretch.png" alt="">
     </header>
 
     <ol class="log-list">
       <li class="commit rv">
-        <code class="hash">a1b2c3d</code>
+        <code class="hash" aria-hidden="true">a1b2c3d</code>
         <div>
-          <p class="commit__type">init</p>
-          <h3>Hablamos</h3>
-          <p>Nos cuentas tu idea, tu negocio y lo que necesitas. Te decimos qué es posible, cómo lo haríamos y qué opciones hay.</p>
+          <p class="commit__type"><span class="sr">Paso </span>1 · init</p>
+          <h3>Nos cuentas qué necesitas</h3>
+          <p>Nos dices qué tipo de negocio tienes y qué quieres que puedan hacer tus clientes desde la web.</p>
         </div>
-        <img src="img/sit2.png" alt="" aria-hidden="true">
+        <img src="img/sit2.png" alt="">
       </li>
       <li class="commit rv">
-        <code class="hash">e4f5a6b</code>
+        <code class="hash" aria-hidden="true">e4f5a6b</code>
         <div>
-          <p class="commit__type">design</p>
-          <h3>Diseñamos</h3>
-          <p>Armamos el diseño visual de tu sitio. Lo ves, pides cambios y lo apruebas antes de escribir una sola línea de código.</p>
+          <p class="commit__type"><span class="sr">Paso </span>2 · plan</p>
+          <h3>Te planteamos una propuesta</h3>
+          <p>Definimos las funciones, el coste y el plazo. Podemos preparar una demo inicial cuando encaje con el proyecto.</p>
         </div>
-        <img src="img/camera.png" alt="" aria-hidden="true">
+        <img src="img/camera.png" alt="">
       </li>
       <li class="commit rv">
-        <code class="hash">c7d8e9f</code>
+        <code class="hash" aria-hidden="true">c7d8e9f</code>
         <div>
-          <p class="commit__type">feat</p>
-          <h3>Programamos</h3>
-          <p>Construimos todo: páginas, reservas, pagos, panel. Probamos en cada paso y te mostramos avances para que nada te sorprenda.</p>
+          <p class="commit__type"><span class="sr">Paso </span>3 · build</p>
+          <h3>Construimos y revisamos</h3>
+          <p>Te enseñamos avances y revisamos contigo la web y sus funciones antes de publicar.</p>
         </div>
-        <img src="img/laptop2.png" alt="" aria-hidden="true">
+        <img src="img/laptop2.png" alt="">
       </li>
       <li class="commit rv">
-        <code class="hash">0a1b2c3</code>
+        <code class="hash" aria-hidden="true">0a1b2c3</code>
         <div>
-          <p class="commit__type">deploy</p>
-          <h3>Lanzamos y te acompañamos</h3>
-          <p>Publicamos tu sitio, te enseñamos a usarlo y seguimos disponibles cuando algo cambie o necesites crecer.</p>
+          <p class="commit__type"><span class="sr">Paso </span>4 · deploy</p>
+          <h3>Publicamos y te enseñamos a usarla</h3>
+          <p>Configuramos el dominio y te mostramos cómo usar el panel, si tu proyecto lo incluye.</p>
         </div>
-        <img src="img/music.png" alt="" aria-hidden="true">
+        <img src="img/music.png" alt="">
       </li>
     </ol>
   </div>
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="sec sec--band" id="faq">
+<section class="sec" id="faq" aria-labelledby="faqTitle">
   <div class="wrap faq">
     <header class="sec__head rv">
-      <p class="eyebrow">04 — Preguntas</p>
-      <h2>Lo que casi<br><span class="dim">todos preguntan.</span></h2>
+      <p class="eyebrow">05 — Preguntas</p>
+      <h2 id="faqTitle">Preguntas<br><span class="dim">frecuentes.</span></h2>
       <p class="sub">¿Tienes otra duda? Escríbenos y la resolvemos sin compromiso.</p>
-      <img class="faq__sprite" src="img/sit3.png" alt="" aria-hidden="true">
+      <img class="faq__sprite" src="img/sit3.png" alt="">
     </header>
 
     <div class="faq__list rv">
       <details name="faq" open>
-        <summary>¿Cuánto cuesta una página web?</summary>
-        <p>Depende de lo que necesites: no cuesta lo mismo una página de presentación que un sistema con reservas, pagos y panel de administración. Usa la barra de presupuesto de más abajo, cuéntanos tu idea y te confirmamos un precio claro, sin compromiso.</p>
+        <summary>¿Qué diferencia hay entre citas por WhatsApp y reservas online?</summary>
+        <p>Con WhatsApp, el cliente te escribe y tú confirmas la cita. Con la agenda online, el cliente elige una hora disponible y tú gestionas las reservas desde un panel.</p>
       </details>
       <details name="faq">
-        <summary>¿Cuánto tarda en estar lista?</summary>
-        <p>Una web sencilla es rápida; un sistema completo lleva más tiempo. Antes de empezar te damos un calendario claro por etapas, para que sepas cuándo ver cada avance.</p>
+        <summary>¿Hay que pagar cada mes?</summary>
+        <p>Las webs informativas y las webs con citas por WhatsApp pueden funcionar sin cuota mensual de mantenimiento de 9’s. Los sistemas con panel llevan un plan que se detalla en la propuesta. El dominio, el alojamiento y otras herramientas pueden tener sus propios costes.</p>
       </details>
       <details name="faq">
-        <summary>¿Necesito tener dominio y hosting?</summary>
-        <p>No tienes que saber nada de eso. Si ya tienes dominio o hosting, lo usamos; si no, te explicamos las opciones y te ayudamos a contratarlo y configurarlo.</p>
+        <summary>¿Puedo ver una demo?</summary>
+        <p>Podemos preparar una primera propuesta visual. Para empezar nos ayuda tener el nombre del negocio, el logo si ya existe y alguna referencia de estilo.</p>
       </details>
       <details name="faq">
-        <summary>¿Podré cambiar textos, fotos o productos yo mismo?</summary>
-        <p>Sí. Según el proyecto, dejamos un panel sencillo para que edites lo que cambie seguido, sin depender de nadie para cada detalle.</p>
+        <summary>¿Puedo usar mi dominio actual?</summary>
+        <p>Sí. Podemos conectar el que ya tienes o ayudarte a configurar uno nuevo.</p>
       </details>
       <details name="faq">
-        <summary>¿Hacen sistemas de reservas con pagos en línea?</summary>
-        <p>Sí. Lo adaptamos a tu negocio: servicios, horarios, cupos, pagos, avisos por correo o WhatsApp y un panel para gestionarlo todo.</p>
+        <summary>¿Puedo actualizar fotos, cartas o productos?</summary>
+        <p>Si necesitas hacer cambios habitualmente, podemos incluir un panel para editar esos contenidos.</p>
       </details>
       <details name="faq">
-        <summary>¿Qué pasa después de lanzar la web?</summary>
-        <p>No desaparecemos. Te enseñamos a usarla y seguimos disponibles para corregir, mantener o ampliar tu proyecto cuando lo necesites.</p>
+        <summary>¿Cuánto cuesta y cuánto tarda?</summary>
+        <p>Te damos un precio y un plazo cuando sepamos qué páginas, funciones y materiales necesita el proyecto.</p>
+      </details>
+      <details name="faq">
+        <summary>¿Trabajáis fuera de Barcelona?</summary>
+        <p>Sí. La comunicación, las revisiones y la entrega se pueden hacer online.</p>
       </details>
     </div>
   </div>
 </section>
 
-<!-- ============ CONTACTO / PRESUPUESTO ============ -->
-<section class="sec sec--glow" id="contacto">
+<!-- ============ CONTACTO ============ -->
+<section class="sec sec--glow" id="contacto" aria-labelledby="contactTitle">
   <div class="wrap contact">
     <div class="contact__copy rv">
-      <p class="eyebrow">05 — Contacto</p>
-      <h2>Cuéntanos qué quieres<br><span class="dim">y tu presupuesto.</span></h2>
-      <p class="sub">Mueve la barra, describe tu idea y te llega a mi WhatsApp al instante. Sin compromiso: el presupuesto es orientativo y te confirmo el precio según lo que necesites.</p>
+      <p class="eyebrow">06 — Contacto</p>
+      <h2 id="contactTitle">Cuéntanos tu idea<br><span class="dim">y te orientamos.</span></h2>
+      <p class="sub">Rellena estos datos y se abrirá WhatsApp con el mensaje preparado. Podrás revisarlo antes de enviarlo. Sin compromiso.</p>
 
-      <div class="wa-preview" aria-live="polite">
-        <p class="wa-preview__title">Así llegará tu mensaje</p>
-        <div class="wa-bubble" id="waPreview"></div>
+      <div class="wa-preview">
+        <p class="wa-preview__title" id="previewTitle">Así llegará tu mensaje</p>
+        <div class="wa-bubble" id="waPreview" aria-labelledby="previewTitle"></div>
       </div>
+
+      <p class="contact__direct">¿Prefieres escribirnos directamente? <a id="waDirect" href="#contacto" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a></p>
     </div>
 
-    <form class="form rv" id="budgetForm" novalidate>
-      <label><span>Tu nombre <span class="opt">(opcional)</span></span>
-        <input id="cName" name="nombre" type="text" placeholder="¿Cómo te llamas?" autocomplete="given-name">
+    <form class="form rv" id="leadForm" novalidate>
+      <label><span>Nombre del negocio</span>
+        <input id="fBiz" name="negocio" type="text" maxlength="80" placeholder="Ej.: Barbería Sants" autocomplete="organization">
       </label>
 
-      <div class="budget">
-        <div class="budget__top">
-          <label for="budget">Presupuesto aproximado</label>
-          <output class="budget__val" id="budgetVal" for="budget">300 €</output>
-        </div>
-        <input id="budget" name="presupuesto" type="range" min="90" max="1200" step="1" value="300" aria-describedby="budgetHint">
-        <div class="budget__scale" aria-hidden="true"><span id="scaleMin">90 €</span><span id="scaleMax">1.200 €</span></div>
-        <div class="budget__quick" id="budgetQuick" role="group" aria-label="Presupuestos rápidos"></div>
-        <p class="budget__hint" id="budgetHint">Es solo una guía para saber por dónde ir.</p>
-      </div>
+      <label><span>¿Qué servicio te interesa?</span>
+        <select id="fService" name="servicio" required aria-describedby="formStatus">
+          <option value="">Elige una opción</option>
+          <option value="informativa">Web informativa</option>
+          <option value="whatsapp">Web con citas por WhatsApp</option>
+          <option value="reservas">Web con reservas online</option>
+          <option value="tienda">Tienda online o sistema a medida</option>
+          <option value="nose">Aún no lo sé</option>
+        </select>
+      </label>
 
-      <label><span>¿Qué quieres que hagamos?</span>
-        <textarea id="cMsg" name="mensaje" rows="5" required placeholder="Ej.: una web para mi barbería con reservas online, o una tienda para vender mis productos…"></textarea>
+      <label><span>¿Qué te gustaría conseguir?</span>
+        <textarea id="fGoal" name="objetivo" rows="4" maxlength="600" required aria-describedby="formStatus" placeholder="Ej.: que mis clientes vean los servicios y me pidan cita por WhatsApp"></textarea>
+      </label>
+
+      <label><span>Presupuesto orientativo <span class="opt">(opcional)</span></span>
+        <input id="fBudget" name="presupuesto" type="text" maxlength="40" placeholder="Si ya tienes una cifra en mente" inputmode="text">
       </label>
 
       <button class="btn btn--lg" type="submit">Enviar por WhatsApp <span aria-hidden="true">→</span></button>
-      <p class="form__status" id="formStatus" role="status"></p>
+      <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
@@ -344,15 +448,19 @@
 
 <footer class="foot">
   <div class="wrap foot__in">
-    <img src="img/blanket.png" alt="" aria-hidden="true" class="foot__sprite">
-    <p><strong>9's</strong> · páginas web y sistemas a tu medida</p>
-    <p class="muted">© <span id="year">2026</span> 9's Studio. All rights reserved. <span id="footMail"></span></p>
+    <img src="img/blanket.png" alt="" class="foot__sprite">
+    <p><strong>9’s</strong> · Diseño web y sistemas a medida</p>
+    <nav class="foot__links" id="footLinks" aria-label="Pie de página">
+      <a href="#contacto">Contacto</a>
+      <a id="footWa" href="#contacto" target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a>
+    </nav>
+    <p class="muted">© <span id="year">2026</span> 9’s. Todos los derechos reservados.</p>
     <a href="#top" class="foot__up">Volver arriba ↑</a>
   </div>
 </footer>
 
-<a class="wa" id="waBtn" href="#contacto" hidden aria-label="Escríbenos por WhatsApp" target="_blank" rel="noopener noreferrer">
-  <img src="img/typing.png" alt="" aria-hidden="true"><span>WhatsApp</span>
+<a class="wa" id="waBtn" href="#contacto" hidden aria-label="Escríbenos por WhatsApp (se abre en una pestaña nueva)" target="_blank" rel="noopener noreferrer">
+  <img src="img/typing.png" alt=""><span>WhatsApp</span>
 </a>
 
 <script data-goatcounter="https://9-s.goatcounter.com/count" async src="js/count.js"></script>
