@@ -29,7 +29,8 @@ for (const f of files.filter(f => f.endsWith('.html'))) {
   if (!/Content-Security-Policy/i.test(html)) errors.push(`${rel(f)}: falta la meta Content-Security-Policy`);
 
   for (const m of html.matchAll(/<(script|link|img)\b[^>]*?\s(?:src|href)="([^"]+)"/gi)) {
-    const [, tag, url] = m;
+    const [whole, tag, url] = m;
+    if (/rel="canonical"/i.test(whole)) continue; // la URL canónica no se descarga: es solo una referencia para buscadores
     if (/^https?:\/\//i.test(url)) errors.push(`${rel(f)}: recurso externo <${tag}> → ${url}`);
     else if (!/^(#|mailto:|data:)/.test(url) && !existsSync(path.join(path.dirname(f), url.split(/[?#]/)[0])))
       errors.push(`${rel(f)}: referencia rota → ${url}`);
