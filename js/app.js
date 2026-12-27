@@ -110,15 +110,24 @@ if (matchMedia('(hover:hover)').matches) {
 /* ---------- terminal (bento), bocadillo y giro de cabeza de Debug ---------- */
 const typedLines = [
   '<span class="c">// 9’s · webs y sistemas a medida</span>',
-  '<span class="k">const</span> equipo = <span class="s">"9’s"</span>;',
-  '<span class="k">const</span> mapache = <span class="k">new</span> <span class="f">Debug</span>();',
+  '<span class="k">import</span> { <span class="f">Debug</span> } <span class="k">from</span> <span class="s">"./mapache"</span>;',
   '',
-  '<span class="k">await</span> equipo.<span class="f">construir</span>({',
+  '<span class="k">const</span> web = <span class="k">await</span> <span class="f">Debug</span>.<span class="f">construir</span>({',
   '  negocio: <span class="s">"el tuyo"</span>,',
+  '  plan: <span class="s">"básica"</span>,',
   '  citas: <span class="s">"whatsapp"</span>,',
-  '  panel: <span class="k">true</span>,',
-  '  cafe: <span class="k">Infinity</span>',
+  '  movil: <span class="k">true</span>,',
+  '  plantillas: <span class="k">false</span>,',
+  '  cafe: <span class="k">Infinity</span>,',
   '});',
+  '',
+  '<span class="k">await</span> web.<span class="f">revisarContigo</span>();',
+  '<span class="k">await</span> web.<span class="f">publicar</span>(<span class="s">"tudominio.es"</span>);',
+  '',
+  '<span class="c">$ npm run deploy</span>',
+  '<span class="ok">✓</span> diseño aprobado',
+  '<span class="ok">✓</span> rápida en móvil',
+  '<span class="ok">✓</span> publicada · 200 OK',
 ];
 (function typeCode() {
   const out = $('#typed'), full = typedLines.join('\n');
@@ -131,7 +140,7 @@ const typedLines = [
     const part = full.slice(0, i);
     const opens = (part.match(/<span/g) || []).length, closes = (part.match(/<\/span>/g) || []).length;
     out.innerHTML = part + '</span>'.repeat(Math.max(0, opens - closes));
-    setTimeout(tick, full[i - 1] === '\n' ? 180 : 26 + Math.random() * 30);
+    setTimeout(tick, full[i - 1] === '\n' ? 140 : 16 + Math.random() * 22);
   };
   // empieza a escribir cuando el terminal entra en pantalla
   const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { io.disconnect(); setTimeout(tick, 300); } }, { threshold: .4 });
@@ -231,3 +240,13 @@ form.addEventListener('submit', e => {
   st.textContent = '// abriendo WhatsApp…';
   openWhatsApp(buildMessage());
 });
+
+/* ---------- nav: marca la sección en pantalla ---------- */
+if ('IntersectionObserver' in window) {
+  const links = new Map($$('.nav__links a[href^="#"]').map(a => [a.getAttribute('href').slice(1), a]));
+  const spy = new IntersectionObserver(entries => entries.forEach(en => {
+    const a = links.get(en.target.id); if (!a) return;
+    if (en.isIntersecting) { links.forEach(l => l.removeAttribute('aria-current')); a.setAttribute('aria-current', 'true'); }
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach((_, id) => { const sec = document.getElementById(id); if (sec) spy.observe(sec); });
+}
