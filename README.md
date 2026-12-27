@@ -8,15 +8,16 @@ Un equipo de desarrollo necesita una web que **explique qué hace, enseñe lo qu
 
 ## Qué hice
 
-- **Diseño oscuro estilo terminal / "HUD" cromado**: rejilla fina de fondo, piezas de cromo y cristal, textos en monoespaciada.
-- **Primera pantalla clara**: título, texto breve y dos botones (*Cuéntanos tu idea* → formulario, *Ver trabajos* → proyectos publicados), con Debug sobre su peana y el recuadro de código.
-- **Servicios en cuatro tarjetas** (web informativa, citas por WhatsApp, reservas online, tienda y sistemas a medida): para quién es, qué puede incluir y un botón que deja el servicio seleccionado en el formulario.
+- **Diseño oscuro y animado**: haz de luz, suelo en perspectiva que avanza, símbolos de código flotando, paneles de cristal con brillo que sigue al cursor y aparición suave al hacer scroll.
+- **Primera pantalla**: título, texto breve y dos botones (*Cuéntanos tu idea* → formulario, *Ver trabajos* → proyectos), con Debug en el centro conectado por líneas con pulsos de luz a seis funciones (citas por WhatsApp, reservas, cobros, panel, tienda, dominio).
+- **Precios** (tomados de la guía interna de 9’s, sin IVA y con el dominio aparte): web informativa 120 €, web básica 160 €, web profesional 220 € + 24 €/mes y web personalizada 260 € + 38 €/mes. La cifra cuenta hasta su valor al aparecer y la palabra «Precios» se desliza de fondo. Cada plan deja el servicio elegido en el formulario.
+- **Servicios digitales** en rejilla tipo *bento*: reservas (desde 90 €), TPV (desde 140 € por local), cobros (desde 60 €), gestión de clientes (desde 120 €), catálogo (desde 80 €) y sistemas a medida (desde 300 €), con un terminal que se escribe solo.
 - **Trabajos publicados** con capturas reales (Tattoo Reys y Nayam) y enlace *Ver web*.
 - **Qué podemos montar para tu negocio**: seis sectores con funciones concretas. El botón rellena una idea de partida en el formulario si está vacío.
-- **Cómo trabajamos** en formato `git log`, **preguntas frecuentes** (acordeón accesible) y página **404** propia.
+- **Cómo trabajamos**: cuatro pasos con su «hash» de `git log` y una línea que avanza con el scroll; **preguntas frecuentes** (acordeón accesible) y página **404** propia.
 - **Formulario breve → WhatsApp**: negocio, servicio (incluye «Aún no lo sé»), qué quiere conseguir y presupuesto opcional. Muestra una vista previa y abre `wa.me` con el mensaje preparado.
 - **Adaptado a móvil**: menú desplegable (se cierra con Esc), botón flotante de WhatsApp siempre visible en móvil (se aparta mientras el formulario está en pantalla) y zonas seguras de iPhone.
-- **Accesible**: enlace «Saltar al contenido», HTML semántico, foco visible, `aria-*` en menú y formulario y soporte de `prefers-reduced-motion` (sin escritura animada, sin giro ni movimiento del mapache).
+- **Accesible**: enlace «Saltar al contenido», HTML semántico, foco visible, `aria-*` en menú y formulario y soporte de `prefers-reduced-motion` (sin animaciones: textos y precios fijos, sin pulsos, cinta ni movimiento del mapache).
 
 ## Estructura
 

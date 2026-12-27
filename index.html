@@ -6,22 +6,22 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>9’s | Diseño web y sistemas a medida para negocios</title>
-<meta name="description" content="Diseñamos páginas web y sistemas a medida para negocios: webs informativas, citas por WhatsApp, reservas online, tiendas y paneles de gestión. Trabajamos online con clientes de Barcelona y de otras zonas.">
+<meta name="description" content="Diseñamos páginas web y sistemas a medida para negocios: webs desde 120 €, citas por WhatsApp, reservas online, tiendas, TPV y paneles de gestión. Trabajamos online con clientes de Barcelona y de otras zonas.">
 <link rel="canonical" href="https://webbuild.daylli9s.site/">
-<meta name="theme-color" content="#0a0b0d">
+<meta name="theme-color" content="#060708">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="9’s">
 <meta property="og:url" content="https://webbuild.daylli9s.site/">
 <meta property="og:title" content="9’s | Diseño web y sistemas a medida para negocios">
-<meta property="og:description" content="Webs para presentar tus servicios, recibir citas por WhatsApp o gestionar reservas, pedidos y cobros desde tu propio panel.">
+<meta property="og:description" content="Webs para presentar tus servicios, recibir citas por WhatsApp o gestionar reservas, pedidos y cobros desde tu propio panel. Desde 120 €.">
 <meta property="og:image" content="https://webbuild.daylli9s.site/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="9’s · Páginas web y sistemas a medida para tu negocio, con Debug, el mapache de 9’s">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="9’s | Diseño web y sistemas a medida para negocios">
-<meta name="twitter:description" content="Webs para presentar tus servicios, recibir citas por WhatsApp o gestionar reservas, pedidos y cobros desde tu propio panel.">
+<meta name="twitter:description" content="Webs para presentar tus servicios, recibir citas por WhatsApp o gestionar reservas, pedidos y cobros desde tu propio panel. Desde 120 €.">
 <meta name="twitter:image" content="https://webbuild.daylli9s.site/img/og.png">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="stylesheet" href="css/fonts.css">
@@ -41,6 +41,7 @@
       <span>9’s</span>
     </a>
     <nav class="nav__links" id="navLinks" aria-label="Principal">
+      <a href="#precios">Precios</a>
       <a href="#servicios">Servicios</a>
       <a href="#trabajos">Trabajos</a>
       <a href="#proceso">Cómo trabajamos</a>
@@ -55,120 +56,243 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="heroTitle">
-  <div class="wrap hero__frame">
+  <div class="hero__fx" aria-hidden="true">
+    <i class="hero__beam"></i>
+    <i class="hero__floor"></i>
+    <span class="tok t1">&lt;/&gt;</span>
+    <span class="tok t2">{ }</span>
+    <span class="tok t3">git push</span>
+    <span class="tok t4">200 OK</span>
+    <span class="tok t5">npm run build</span>
+    <span class="tok t6">=&gt;</span>
+    <span class="tok t7">01</span>
+    <span class="tok t8">deploy ✓</span>
+  </div>
 
-    <div class="hero__copy">
-      <p class="mono-label">[ diseño web · sistemas a medida ]</p>
-      <h1 id="heroTitle">Páginas web y sistemas <span class="boxed">a medida</span> para tu negocio</h1>
-      <p class="hero__lead">Diseñamos webs para presentar tus servicios, recibir reservas por WhatsApp o gestionar citas, pedidos y cobros desde tu propio panel.</p>
-      <div class="hero__cta">
-        <a class="btn" href="#contacto">Cuéntanos tu idea <span aria-hidden="true">→</span></a>
-        <a class="btn btn--ghost" href="#trabajos">Ver trabajos</a>
-      </div>
-      <p class="mono-label mono-label--dim">Trabajamos online · Barcelona y otras zonas</p>
+  <div class="wrap hero__in">
+    <p class="pill hero__pill"><i class="pill__dot" aria-hidden="true"></i> Diseño web · sistemas a medida</p>
+    <h1 id="heroTitle" class="hero__title"><span class="w">Páginas web y sistemas</span> <span class="w"><span class="boxed">a medida</span> para tu negocio</span></h1>
+    <p class="hero__lead">Diseñamos webs para presentar tus servicios, recibir reservas por WhatsApp o gestionar citas, pedidos y cobros desde tu propio panel.</p>
+    <div class="hero__cta">
+      <a class="btn" href="#contacto">Cuéntanos tu idea <span aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost" href="#trabajos">Ver trabajos</a>
     </div>
+    <ul class="hero__facts" aria-label="En resumen">
+      <li><a href="#precios">Webs desde <b>120 €</b> + IVA</a></li>
+      <li>Sin cuota en webs informativas y básicas</li>
+      <li>Online · Barcelona y otras zonas</li>
+    </ul>
 
-    <div class="hero__art">
-      <div class="pedestal" id="pedestal">
-        <i class="pedestal__glow" aria-hidden="true"></i>
-        <i class="pedestal__plate" aria-hidden="true"></i>
-        <i class="pedestal__floor" aria-hidden="true"></i>
-        <img class="hero-raccoon" id="heroRaccoon" src="img/hero.png" alt="Debug, el mapache mascota de 9’s, sentado y con cara de pocos amigos" width="729" height="916">
+    <!-- Debug conectado a lo que puede llevar tu web -->
+    <div class="hub" aria-label="Lo que puede incluir tu web">
+      <svg class="hub__lines" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
+        <g class="hub__base">
+          <path d="M500 200 C380 200 330 70 170 70"/><path d="M500 200 L150 200"/><path d="M500 200 C380 200 330 330 170 330"/>
+          <path d="M500 200 C620 200 670 70 830 70"/><path d="M500 200 L850 200"/><path d="M500 200 C620 200 670 330 830 330"/>
+        </g>
+        <g class="hub__pulse">
+          <path d="M500 200 C380 200 330 70 170 70"/><path d="M500 200 L150 200"/><path d="M500 200 C380 200 330 330 170 330"/>
+          <path d="M500 200 C620 200 670 70 830 70"/><path d="M500 200 L850 200"/><path d="M500 200 C620 200 670 330 830 330"/>
+        </g>
+      </svg>
+
+      <ul class="hub__nodes">
+        <li class="node n1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>Citas por WhatsApp</li>
+        <li class="node n2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Reservas online</li>
+        <li class="node n3"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg>Cobros y pagos</li>
+        <li class="node n4"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg>Panel y estadísticas</li>
+        <li class="node n5"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h11L21 7H6M9 20h.01M18 20h.01"/></svg>Tienda y catálogo</li>
+        <li class="node n6"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>Dominio y publicación</li>
+      </ul>
+
+      <div class="hub__core">
+        <div class="pedestal" id="pedestal">
+          <i class="pedestal__glow" aria-hidden="true"></i>
+          <i class="pedestal__plate" aria-hidden="true"></i>
+          <i class="pedestal__floor" aria-hidden="true"></i>
+          <img class="hero-raccoon" id="heroRaccoon" src="img/hero.png" alt="Debug, el mapache mascota de 9’s, sentado y con cara de pocos amigos" width="729" height="916">
+        </div>
         <div class="bubble" id="bubble" aria-hidden="true">// compilando café…</div>
       </div>
-
-      <div class="codebox" aria-hidden="true">
-        <p class="codebox__label">// 9’s · mapache.js</p>
-        <pre class="code"><code id="typed"></code><b class="caret"></b></pre>
-      </div>
     </div>
-
   </div>
 </section>
 
-<!-- ============ SERVICIOS ============ -->
-<section class="sec" id="servicios" aria-labelledby="servTitle">
+<!-- ============ CINTA ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Webs informativas</span><span>Citas por WhatsApp</span><span>Reservas online</span><span>Tiendas online</span><span>Catálogos</span><span>TPV</span><span>Cobros y pagos</span><span>Gestión de clientes</span><span>Paneles a medida</span><span>Dominios</span>
+    <span>Webs informativas</span><span>Citas por WhatsApp</span><span>Reservas online</span><span>Tiendas online</span><span>Catálogos</span><span>TPV</span><span>Cobros y pagos</span><span>Gestión de clientes</span><span>Paneles a medida</span><span>Dominios</span>
+  </div>
+</div>
+
+<!-- ============ PRECIOS ============ -->
+<section class="sec sec--pricing" id="precios" aria-labelledby="priceTitle">
+  <p class="giant" id="giantWord" aria-hidden="true">Precios</p>
   <div class="wrap">
-    <header class="sec__head rv">
-      <p class="eyebrow">01 — Servicios</p>
-      <h2 id="servTitle">Qué podemos hacer<br><span class="dim">por tu negocio.</span></h2>
-      <p class="sub">Cuatro formas de empezar. Si no sabes cuál encaja contigo, cuéntanos cómo trabajas y te orientamos.</p>
+    <header class="sec__head sec__head--center rv">
+      <p class="pill"><i class="pill__dot" aria-hidden="true"></i> 01 · Planes y precios</p>
+      <h2 id="priceTitle">Elige tu web.<br><span class="dim">Precio claro desde el principio.</span></h2>
+      <p class="sub">Pagas la creación una sola vez. Los planes con panel llevan además un mantenimiento mensual con seguridad y asistencia técnica.</p>
     </header>
 
-    <div class="cards">
-      <article class="card rv">
-        <img class="card__sprite" src="img/idle.png" alt="" width="143" height="143">
-        <p class="card__tag">01 / presentación</p>
-        <h3>Web informativa</h3>
-        <p class="card__for"><span class="card__label">Para quién</span> Para negocios que quieren enseñar quiénes son, qué servicios ofrecen y cómo encontrarlos.</p>
-        <p class="card__label">Puede incluir</p>
-        <ul class="list">
-          <li>Presentación del negocio y sus servicios</li>
-          <li>Fotos y horarios</li>
-          <li>Mapa y cómo llegar</li>
-          <li>Contacto y botón de WhatsApp</li>
+    <div class="plans">
+      <article class="plan rv">
+        <p class="plan__name">Web informativa</p>
+        <p class="plan__price"><span class="num" data-count="120">120</span> €</p>
+        <p class="plan__meta">pago único · sin mensualidad</p>
+        <p class="plan__for">Para presentar tus servicios, fotos, horarios, ubicación y datos de contacto.</p>
+        <ul class="list list--sm">
+          <li>Tus servicios y fotografías</li>
+          <li>Horarios y ubicación</li>
+          <li>Datos de contacto</li>
+          <li>Cambios gratis los 3 primeros meses</li>
         </ul>
-        <p class="card__note">Sin cuota mensual de mantenimiento de 9’s.</p>
-        <a class="card__link pick" href="#contacto" data-service="informativa">Quiero una web informativa <span aria-hidden="true">→</span></a>
+        <a class="plan__btn pick" href="#contacto" data-service="informativa">Quiero esta web <span aria-hidden="true">→</span></a>
       </article>
 
-      <article class="card card--pop rv d1">
-        <span class="card__ribbon">recomendada si ya citas por WhatsApp</span>
-        <img class="card__sprite" src="img/typing.png" alt="" width="185" height="126">
-        <p class="card__tag">02 / citas por WhatsApp</p>
-        <h3>Web con citas por WhatsApp</h3>
-        <p class="card__for"><span class="card__label">Para quién</span> Para negocios que ya gestionan sus citas por WhatsApp. Es la opción que solemos recomendar en ese caso.</p>
-        <p class="card__label">Puede incluir</p>
-        <ul class="list">
-          <li>Servicios y precios, si quieres mostrarlos</li>
-          <li>Fotos y horarios</li>
-          <li>Botón para pedir cita por WhatsApp desde la web</li>
-          <li>Tú recibes el mensaje y confirmas la hora</li>
+      <article class="plan plan--pop rv d1">
+        <span class="plan__badge">ideal si ya citas por WhatsApp</span>
+        <p class="plan__name">Web básica</p>
+        <p class="plan__price"><span class="num" data-count="160">160</span> €</p>
+        <p class="plan__meta">pago único · sin mensualidad</p>
+        <p class="plan__for">Con formulario de contacto o botón de WhatsApp para consultas y solicitudes de reserva.</p>
+        <ul class="list list--sm">
+          <li>Todo lo de la web informativa</li>
+          <li>Botón de WhatsApp con mensaje preparado</li>
+          <li>Formulario de contacto</li>
+          <li>Tú confirmas cada cita desde el móvil</li>
         </ul>
-        <p class="card__note">Sin cuota mensual de mantenimiento de 9’s.</p>
-        <a class="card__link pick" href="#contacto" data-service="whatsapp">Quiero una web con WhatsApp <span aria-hidden="true">→</span></a>
+        <a class="plan__btn plan__btn--solid pick" href="#contacto" data-service="basica">Quiero una web con WhatsApp <span aria-hidden="true">→</span></a>
       </article>
 
-      <article class="card rv">
-        <img class="card__sprite" src="img/coffee.png" alt="" width="178" height="125">
-        <p class="card__tag">03 / agenda online</p>
-        <h3>Web con reservas online</h3>
-        <p class="card__for"><span class="card__label">Para quién</span> Para negocios que quieren que sus clientes reserven solos, a cualquier hora.</p>
-        <p class="card__label">Puede incluir</p>
-        <ul class="list">
-          <li>El cliente elige servicio, fecha y hora según tu disponibilidad</li>
-          <li>Panel para gestionar citas, horarios y bloqueos</li>
-          <li>Recordatorios, señales y pagos online, según el proyecto</li>
+      <article class="plan rv d2">
+        <p class="plan__name">Web profesional</p>
+        <p class="plan__price"><span class="num" data-count="220">220</span> €</p>
+        <p class="plan__meta">+ <b>24 €/mes</b> de mantenimiento</p>
+        <p class="plan__for">Panel de administración, gestión de reservas, registro de clientes y estadísticas, según tu negocio.</p>
+        <ul class="list list--sm">
+          <li>Reservas online según tu disponibilidad</li>
+          <li>Panel para citas, horarios y bloqueos</li>
+          <li>Registro de clientes y estadísticas</li>
+          <li>Mantenimiento, seguridad y asistencia</li>
         </ul>
-        <p class="card__note">Incluye un plan mensual de mantenimiento.</p>
-        <a class="card__link pick" href="#contacto" data-service="reservas">Quiero reservas online <span aria-hidden="true">→</span></a>
+        <a class="plan__btn pick" href="#contacto" data-service="profesional">Quiero reservas online <span aria-hidden="true">→</span></a>
       </article>
 
-      <article class="card rv d1">
-        <img class="card__sprite" src="img/box.png" alt="" width="134" height="131">
-        <p class="card__tag">04 / tienda y sistemas</p>
-        <h3>Tienda online y sistemas a medida</h3>
-        <p class="card__for"><span class="card__label">Para quién</span> Para negocios que venden productos o necesitan una herramienta propia.</p>
-        <p class="card__label">Puede incluir</p>
-        <ul class="list">
-          <li>Catálogo con pedidos por WhatsApp</li>
-          <li>Tienda con carrito y pagos online</li>
-          <li>Panel de pedidos, productos, clientes y estadísticas</li>
-          <li>Herramientas internas, TPV e integraciones de cobro</li>
+      <article class="plan rv d3">
+        <p class="plan__name">Web personalizada</p>
+        <p class="plan__price"><span class="num" data-count="260">260</span> €</p>
+        <p class="plan__meta">+ <b>38 €/mes</b> de mantenimiento</p>
+        <p class="plan__for">Tiendas online, catálogos de productos o plataformas de gestión para necesidades específicas.</p>
+        <ul class="list list--sm">
+          <li>Tienda o catálogo de productos</li>
+          <li>Panel personalizado y estadísticas</li>
+          <li>Sistemas avanzados a medida</li>
+          <li>Mantenimiento mensual incluido</li>
         </ul>
-        <p class="card__note">Las funciones y el mantenimiento se definen en la propuesta.</p>
-        <a class="card__link pick" href="#contacto" data-service="tienda">Quiero una tienda o un sistema <span aria-hidden="true">→</span></a>
+        <a class="plan__btn pick" href="#contacto" data-service="personalizada">Quiero una tienda o un sistema <span aria-hidden="true">→</span></a>
       </article>
     </div>
 
-    <aside class="wide rv" aria-labelledby="clearTitle">
-      <img src="img/laptop2.png" alt="" width="134" height="131">
-      <div>
-        <h3 id="clearTitle">Todo claro desde la propuesta</h3>
-        <p>En cada propuesta detallamos qué incluye la web y qué va aparte: dominio, alojamiento, servicios externos y mantenimiento. Así sabes qué pagas, a quién y cada cuánto.</p>
+    <div class="terms rv">
+      <div class="terms__item">
+        <p class="terms__k">Mantenimiento en webs sin cuota</p>
+        <p class="terms__v"><b>Gratis</b> los 3 primeros meses</p>
+        <p class="terms__d">Después, <b>18 €</b> por arreglo o cambio, o mantenimiento opcional por <b>24 €/mes</b>.</p>
       </div>
-      <a class="btn btn--ghost pick" href="#contacto" data-service="nose">Aún no sé qué necesito</a>
-    </aside>
+      <div class="terms__item">
+        <p class="terms__k">Qué va aparte</p>
+        <p class="terms__v">IVA y dominio</p>
+        <p class="terms__d">Los precios no incluyen IVA. El dominio se cobra por separado en todos los planes.</p>
+      </div>
+      <div class="terms__item">
+        <p class="terms__k">Sin sorpresas</p>
+        <p class="terms__v">Todo en la propuesta</p>
+        <p class="terms__d">Funciones, plazo, mantenimiento y costes externos quedan por escrito antes de empezar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICIOS DIGITALES (bento) ============ -->
+<section class="sec" id="servicios" aria-labelledby="servTitle">
+  <div class="wrap">
+    <header class="sec__head rv">
+      <p class="pill"><i class="pill__dot" aria-hidden="true"></i> 02 · Servicios digitales</p>
+      <h2 id="servTitle">Más allá de la web.<br><span class="dim">Herramientas para tu negocio.</span></h2>
+      <p class="sub">Se contratan solos o junto a tu web. El precio final depende de lo que necesites; equipos, licencias y comisiones de pago se indican aparte.</p>
+    </header>
+
+    <div class="bento">
+      <article class="tile tile--term rv">
+        <div class="term" aria-hidden="true">
+          <div class="term__bar"><i></i><i></i><i></i><span>~/9s · mapache.js</span></div>
+          <pre class="code"><code id="typed"></code><b class="caret"></b></pre>
+        </div>
+        <div class="tile__foot">
+          <h3>Hecho a mano, en código</h3>
+          <p>Sin plantillas genéricas: cada web y cada sistema se programa para tu negocio.</p>
+        </div>
+      </article>
+
+      <article class="tile svc rv d1">
+        <svg class="ico ico--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>
+        <h3>Sistema de reservas</h3>
+        <p>Agenda online con tus horarios y servicios, y enlace de reserva para tu web.</p>
+        <p class="svc__price">desde <b>90 €</b></p>
+        <a class="svc__btn pick" href="#contacto" data-service="otro" data-idea="configurar un sistema de reservas con mis horarios y servicios">Pedir información <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="tile svc rv d2">
+        <svg class="ico ico--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg>
+        <h3>Sistema TPV</h3>
+        <p>Configuración del TPV, carga de productos y explicación de uso.</p>
+        <p class="svc__price">desde <b>140 €</b> por local</p>
+        <a class="svc__btn pick" href="#contacto" data-service="otro" data-idea="configurar un TPV para mi local con mis productos">Pedir información <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="tile svc rv">
+        <svg class="ico ico--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg>
+        <h3>Cobros y pagos</h3>
+        <p>Configuración y prueba de un enlace de pago.</p>
+        <p class="svc__price">desde <b>60 €</b></p>
+        <a class="svc__btn pick" href="#contacto" data-service="otro" data-idea="cobrar a mis clientes con un enlace de pago">Pedir información <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="tile svc rv d1">
+        <svg class="ico ico--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-3.6 3.1-6 7-6s7 2.4 7 6M17 3.5a4 4 0 0 1 0 7.5M19 15c1.9.7 3 2.9 3 6"/></svg>
+        <h3>Gestión de clientes</h3>
+        <p>Herramienta con fichas de clientes y estados de seguimiento.</p>
+        <p class="svc__price">desde <b>120 €</b></p>
+        <a class="svc__btn pick" href="#contacto" data-service="otro" data-idea="organizar a mis clientes con fichas y estados de seguimiento">Pedir información <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="tile svc rv d2">
+        <svg class="ico ico--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+        <h3>Catálogo digital</h3>
+        <p>Publicamos tu catálogo con las fotos y descripciones que nos facilites.</p>
+        <p class="svc__price">desde <b>80 €</b></p>
+        <a class="svc__btn pick" href="#contacto" data-service="otro" data-idea="publicar un catálogo digital con mis productos">Pedir información <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="tile tile--wide svc rv">
+        <svg class="ico ico--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>
+        <div>
+          <h3>Sistema personalizado para empresas</h3>
+          <p>Automatizaciones sencillas o adaptación de una herramienta que ya usas. El desarrollo a medida se presupuesta según las funciones.</p>
+        </div>
+        <p class="svc__price">desde <b>300 €</b></p>
+        <a class="svc__btn pick" href="#contacto" data-service="otro" data-idea="automatizar una parte de mi negocio o adaptar una herramienta que ya uso">Contarnos tu caso <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="tile tile--cta rv d1">
+        <img src="img/box.png" alt="" width="134" height="131">
+        <h3>¿No sabes qué necesitas?</h3>
+        <p>Cuéntanos cómo trabajas y te recomendamos la opción más adecuada.</p>
+        <a class="btn btn--sm pick" href="#contacto" data-service="nose">Pedir consejo <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -176,7 +300,7 @@
 <section class="sec sec--band" id="trabajos" aria-labelledby="worksTitle">
   <div class="wrap">
     <header class="sec__head rv">
-      <p class="eyebrow">02 — Trabajos</p>
+      <p class="pill"><i class="pill__dot" aria-hidden="true"></i> 03 · Trabajos</p>
       <h2 id="worksTitle">Trabajos<br><span class="dim">publicados.</span></h2>
       <p class="sub">Webs que hemos diseñado y desarrollado y que ya están en marcha. Puedes visitarlas.</p>
     </header>
@@ -184,6 +308,7 @@
     <div class="works">
       <article class="work rv">
         <a class="work__shot" href="https://tattooreys.eu/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+          <span class="work__chrome"><i></i><i></i><i></i><em>tattooreys.eu</em></span>
           <img src="img/trabajos/tattooreys.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async">
         </a>
         <div class="work__body">
@@ -201,6 +326,7 @@
 
       <article class="work rv d1">
         <a class="work__shot" href="https://nayam.site/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+          <span class="work__chrome"><i></i><i></i><i></i><em>nayam.site</em></span>
           <img src="img/trabajos/nayam.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async">
         </a>
         <div class="work__body">
@@ -223,81 +349,46 @@
 <section class="sec" id="ejemplos" aria-labelledby="ideasTitle">
   <div class="wrap">
     <header class="sec__head rv">
-      <p class="eyebrow">03 — Por tipo de negocio</p>
+      <p class="pill"><i class="pill__dot" aria-hidden="true"></i> 04 · Por tipo de negocio</p>
       <h2 id="ideasTitle">Qué podemos montar<br><span class="dim">para tu negocio.</span></h2>
       <p class="sub">Ejemplos de funciones que podemos construir según el sector. Elegimos contigo las que tienen sentido para tu caso.</p>
     </header>
 
     <div class="ideas">
-      <article class="idea rv tint-1">
-        <div class="mock" aria-hidden="true"><div class="mock__bar"><i></i><i></i><i></i></div><div class="mock__body"><div class="mock__hero"><b></b><span></span><em></em></div><div class="mock__grid"><i></i><i></i><i></i></div></div></div>
+      <article class="idea rv">
         <p class="idea__tag">restauración</p>
         <h3>Restaurantes y cafeterías</h3>
-        <ul class="list list--sm">
-          <li>Carta digital</li>
-          <li>QR para las mesas</li>
-          <li>Reservas y pedidos</li>
-        </ul>
+        <ul class="list list--sm"><li>Carta digital</li><li>QR para las mesas</li><li>Reservas y pedidos</li></ul>
         <a class="idea__btn pick" href="#contacto" data-idea="tener una web para mi restaurante o cafetería con carta digital, QR para las mesas, reservas y pedidos">Quiero algo así <span aria-hidden="true">→</span></a>
       </article>
-
-      <article class="idea rv tint-2 d1">
-        <div class="mock" aria-hidden="true"><div class="mock__bar"><i></i><i></i><i></i></div><div class="mock__body"><div class="mock__hero"><b></b><span></span><em></em></div><div class="mock__grid"><i></i><i></i><i></i></div></div></div>
+      <article class="idea rv d1">
         <p class="idea__tag">belleza</p>
         <h3>Barberías y peluquerías</h3>
-        <ul class="list list--sm">
-          <li>Servicios y precios</li>
-          <li>Galería de trabajos</li>
-          <li>Citas por WhatsApp o agenda online por profesional</li>
-        </ul>
+        <ul class="list list--sm"><li>Servicios y precios</li><li>Galería de trabajos</li><li>Citas por WhatsApp o agenda online por profesional</li></ul>
         <a class="idea__btn pick" href="#contacto" data-idea="tener una web para mi barbería o peluquería con servicios, precios, galería y citas">Quiero algo así <span aria-hidden="true">→</span></a>
       </article>
-
-      <article class="idea rv tint-3 d2">
-        <div class="mock" aria-hidden="true"><div class="mock__bar"><i></i><i></i><i></i></div><div class="mock__body"><div class="mock__hero"><b></b><span></span><em></em></div><div class="mock__grid"><i></i><i></i><i></i></div></div></div>
+      <article class="idea rv d2">
         <p class="idea__tag">tatuaje</p>
         <h3>Estudios de tatuajes</h3>
-        <ul class="list list--sm">
-          <li>Galería de trabajos</li>
-          <li>Solicitud de cita</li>
-          <li>Botón de WhatsApp para hablar del diseño</li>
-        </ul>
+        <ul class="list list--sm"><li>Galería de trabajos</li><li>Solicitud de cita</li><li>Botón de WhatsApp para hablar del diseño</li></ul>
         <a class="idea__btn pick" href="#contacto" data-idea="tener una web para mi estudio de tatuajes con galería, solicitud de cita y WhatsApp para hablar del diseño">Quiero algo así <span aria-hidden="true">→</span></a>
       </article>
-
-      <article class="idea rv tint-4">
-        <div class="mock" aria-hidden="true"><div class="mock__bar"><i></i><i></i><i></i></div><div class="mock__body"><div class="mock__hero"><b></b><span></span><em></em></div><div class="mock__grid"><i></i><i></i><i></i></div></div></div>
+      <article class="idea rv">
         <p class="idea__tag">comercio</p>
         <h3>Tiendas</h3>
-        <ul class="list list--sm">
-          <li>Catálogo de productos</li>
-          <li>Pedidos por WhatsApp o carrito con pagos online</li>
-          <li>Gestión de stock si el proyecto lo requiere</li>
-        </ul>
+        <ul class="list list--sm"><li>Catálogo de productos</li><li>Pedidos por WhatsApp o carrito con pagos online</li><li>Gestión de stock si el proyecto lo requiere</li></ul>
         <a class="idea__btn pick" href="#contacto" data-idea="vender mis productos online con un catálogo y pedidos por WhatsApp o carrito con pagos">Quiero algo así <span aria-hidden="true">→</span></a>
       </article>
-
-      <article class="idea rv tint-5 d1">
-        <div class="mock" aria-hidden="true"><div class="mock__bar"><i></i><i></i><i></i></div><div class="mock__body"><div class="mock__hero"><b></b><span></span><em></em></div><div class="mock__grid"><i></i><i></i><i></i></div></div></div>
+      <article class="idea rv d1">
         <p class="idea__tag">servicios profesionales</p>
         <h3>Gestorías y despachos</h3>
-        <ul class="list list--sm">
-          <li>Páginas de servicios</li>
-          <li>Solicitudes de presupuesto y agenda de citas</li>
-          <li>Portal de clientes, si lo necesitas</li>
-        </ul>
+        <ul class="list list--sm"><li>Páginas de servicios</li><li>Solicitudes de presupuesto y agenda de citas</li><li>Portal de clientes, si lo necesitas</li></ul>
         <a class="idea__btn pick" href="#contacto" data-idea="tener una web para mi gestoría o despacho con servicios, solicitudes de presupuesto y agenda de citas">Quiero algo así <span aria-hidden="true">→</span></a>
       </article>
-
-      <article class="idea rv tint-6 d2">
-        <div class="mock" aria-hidden="true"><div class="mock__bar"><i></i><i></i><i></i></div><div class="mock__body"><div class="mock__hero"><b></b><span></span><em></em></div><div class="mock__grid"><i></i><i></i><i></i></div></div></div>
+      <article class="idea rv d2">
         <p class="idea__tag">formación</p>
         <h3>Academias y centros de formación</h3>
-        <ul class="list list--sm">
-          <li>Horarios e inscripciones</li>
-          <li>Plazas disponibles</li>
-          <li>Pagos, según el proyecto</li>
-        </ul>
+        <ul class="list list--sm"><li>Horarios e inscripciones</li><li>Plazas disponibles</li><li>Pagos, según el proyecto</li></ul>
         <a class="idea__btn pick" href="#contacto" data-idea="tener una web para mi academia con horarios, inscripciones y plazas disponibles">Quiero algo así <span aria-hidden="true">→</span></a>
       </article>
     </div>
@@ -306,50 +397,37 @@
 
 <!-- ============ CÓMO TRABAJAMOS ============ -->
 <section class="sec sec--band" id="proceso" aria-labelledby="procTitle">
-  <div class="wrap process">
-    <header class="sec__head process__head rv">
-      <p class="eyebrow">04 — Cómo trabajamos</p>
-      <h2 id="procTitle">Cómo trabajamos,<br><span class="dim">en formato <code>git log</code>.</span></h2>
-      <p class="sub">Cuatro pasos, sin sorpresas: ves avances y revisamos contigo antes de publicar.</p>
-      <img class="process__sprite" src="img/stretch.png" alt="">
+  <div class="wrap">
+    <header class="sec__head sec__head--center rv">
+      <p class="pill"><i class="pill__dot" aria-hidden="true"></i> 05 · Cómo trabajamos</p>
+      <h2 id="procTitle">Cuatro pasos,<br><span class="dim">en formato <code>git log</code>.</span></h2>
+      <p class="sub">Sin sorpresas: ves avances y revisamos contigo antes de publicar.</p>
     </header>
 
-    <ol class="log-list">
-      <li class="commit rv">
-        <code class="hash" aria-hidden="true">a1b2c3d</code>
-        <div>
-          <p class="commit__type"><span class="sr">Paso </span>1 · init</p>
-          <h3>Nos cuentas qué necesitas</h3>
-          <p>Nos dices qué tipo de negocio tienes y qué quieres que puedan hacer tus clientes desde la web.</p>
-        </div>
+    <ol class="steps" id="steps">
+      <li class="step rv">
+        <p class="step__top"><code class="hash">a1b2c3d</code><span class="step__type"><span class="sr">Paso </span>1 · init</span></p>
         <img src="img/sit2.png" alt="">
+        <h3>Nos cuentas qué necesitas</h3>
+        <p>Nos dices qué tipo de negocio tienes y qué quieres que puedan hacer tus clientes desde la web.</p>
       </li>
-      <li class="commit rv">
-        <code class="hash" aria-hidden="true">e4f5a6b</code>
-        <div>
-          <p class="commit__type"><span class="sr">Paso </span>2 · plan</p>
-          <h3>Te planteamos una propuesta</h3>
-          <p>Definimos las funciones, el coste y el plazo. Podemos preparar una demo inicial cuando encaje con el proyecto.</p>
-        </div>
+      <li class="step rv d1">
+        <p class="step__top"><code class="hash">e4f5a6b</code><span class="step__type"><span class="sr">Paso </span>2 · plan</span></p>
         <img src="img/camera.png" alt="">
+        <h3>Te planteamos una propuesta</h3>
+        <p>Definimos las funciones, el coste y el plazo. Podemos preparar una demo inicial cuando encaje con el proyecto.</p>
       </li>
-      <li class="commit rv">
-        <code class="hash" aria-hidden="true">c7d8e9f</code>
-        <div>
-          <p class="commit__type"><span class="sr">Paso </span>3 · build</p>
-          <h3>Construimos y revisamos</h3>
-          <p>Te enseñamos avances y revisamos contigo la web y sus funciones antes de publicar.</p>
-        </div>
+      <li class="step rv d2">
+        <p class="step__top"><code class="hash">c7d8e9f</code><span class="step__type"><span class="sr">Paso </span>3 · build</span></p>
         <img src="img/laptop2.png" alt="">
+        <h3>Construimos y revisamos</h3>
+        <p>Te enseñamos avances y revisamos contigo la web y sus funciones antes de publicar.</p>
       </li>
-      <li class="commit rv">
-        <code class="hash" aria-hidden="true">0a1b2c3</code>
-        <div>
-          <p class="commit__type"><span class="sr">Paso </span>4 · deploy</p>
-          <h3>Publicamos y te enseñamos a usarla</h3>
-          <p>Configuramos el dominio y te mostramos cómo usar el panel, si tu proyecto lo incluye.</p>
-        </div>
+      <li class="step rv d3">
+        <p class="step__top"><code class="hash">0a1b2c3</code><span class="step__type"><span class="sr">Paso </span>4 · deploy</span></p>
         <img src="img/music.png" alt="">
+        <h3>Publicamos y te enseñamos a usarla</h3>
+        <p>Configuramos el dominio y te mostramos cómo usar el panel, si tu proyecto lo incluye.</p>
       </li>
     </ol>
   </div>
@@ -359,7 +437,7 @@
 <section class="sec" id="faq" aria-labelledby="faqTitle">
   <div class="wrap faq">
     <header class="sec__head rv">
-      <p class="eyebrow">05 — Preguntas</p>
+      <p class="pill"><i class="pill__dot" aria-hidden="true"></i> 06 · Preguntas</p>
       <h2 id="faqTitle">Preguntas<br><span class="dim">frecuentes.</span></h2>
       <p class="sub">¿Tienes otra duda? Escríbenos y la resolvemos sin compromiso.</p>
       <img class="faq__sprite" src="img/sit3.png" alt="">
@@ -372,7 +450,11 @@
       </details>
       <details name="faq">
         <summary>¿Hay que pagar cada mes?</summary>
-        <p>Las webs informativas y las webs con citas por WhatsApp pueden funcionar sin cuota mensual de mantenimiento de 9’s. Los sistemas con panel llevan un plan que se detalla en la propuesta. El dominio, el alojamiento y otras herramientas pueden tener sus propios costes.</p>
+        <p>La web informativa y la web básica no tienen cuota mensual: los 3 primeros meses los cambios y arreglos son gratis, y después cuestan 18 € cada uno o puedes contratar el mantenimiento opcional por 24 €/mes. La web profesional (24 €/mes) y la personalizada (38 €/mes) incluyen un plan de mantenimiento, seguridad y asistencia.</p>
+      </details>
+      <details name="faq">
+        <summary>¿Los precios incluyen IVA y dominio?</summary>
+        <p>No. Los precios se indican sin IVA y el dominio se cobra por separado. Si tu proyecto necesita equipos, licencias o pasarelas de pago con comisiones, esos costes también se indican aparte en la propuesta.</p>
       </details>
       <details name="faq">
         <summary>¿Puedo ver una demo?</summary>
@@ -387,8 +469,8 @@
         <p>Si necesitas hacer cambios habitualmente, podemos incluir un panel para editar esos contenidos.</p>
       </details>
       <details name="faq">
-        <summary>¿Cuánto cuesta y cuánto tarda?</summary>
-        <p>Te damos un precio y un plazo cuando sepamos qué páginas, funciones y materiales necesita el proyecto.</p>
+        <summary>¿Cuánto tarda?</summary>
+        <p>Te damos un plazo en la propuesta, cuando sepamos qué páginas, funciones y materiales necesita el proyecto.</p>
       </details>
       <details name="faq">
         <summary>¿Trabajáis fuera de Barcelona?</summary>
@@ -402,7 +484,7 @@
 <section class="sec sec--glow" id="contacto" aria-labelledby="contactTitle">
   <div class="wrap contact">
     <div class="contact__copy rv">
-      <p class="eyebrow">06 — Contacto</p>
+      <p class="pill"><i class="pill__dot" aria-hidden="true"></i> 07 · Contacto</p>
       <h2 id="contactTitle">Cuéntanos tu idea<br><span class="dim">y te orientamos.</span></h2>
       <p class="sub">Rellena estos datos y se abrirá WhatsApp con el mensaje preparado. Podrás revisarlo antes de enviarlo. Sin compromiso.</p>
 
@@ -422,10 +504,11 @@
       <label><span>¿Qué servicio te interesa?</span>
         <select id="fService" name="servicio" required aria-describedby="formStatus">
           <option value="">Elige una opción</option>
-          <option value="informativa">Web informativa</option>
-          <option value="whatsapp">Web con citas por WhatsApp</option>
-          <option value="reservas">Web con reservas online</option>
-          <option value="tienda">Tienda online o sistema a medida</option>
+          <option value="informativa">Web informativa · 120 €</option>
+          <option value="basica">Web básica con WhatsApp · 160 €</option>
+          <option value="profesional">Web profesional con reservas y panel · 220 € + 24 €/mes</option>
+          <option value="personalizada">Web personalizada: tienda o sistema · 260 € + 38 €/mes</option>
+          <option value="otro">Otro servicio: reservas, TPV, cobros, clientes o catálogo</option>
           <option value="nose">Aún no lo sé</option>
         </select>
       </label>
@@ -435,10 +518,11 @@
       </label>
 
       <label><span>Presupuesto orientativo <span class="opt">(opcional)</span></span>
-        <input id="fBudget" name="presupuesto" type="text" maxlength="40" placeholder="Si ya tienes una cifra en mente" inputmode="text">
+        <input id="fBudget" name="presupuesto" type="text" maxlength="40" placeholder="Si ya tienes una cifra en mente">
       </label>
 
       <button class="btn btn--lg" type="submit">Enviar por WhatsApp <span aria-hidden="true">→</span></button>
+      <p class="form__note">Precios sin IVA. Dominio aparte.</p>
       <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -451,6 +535,7 @@
     <img src="img/blanket.png" alt="" class="foot__sprite">
     <p><strong>9’s</strong> · Diseño web y sistemas a medida</p>
     <nav class="foot__links" id="footLinks" aria-label="Pie de página">
+      <a href="#precios">Precios</a>
       <a href="#contacto">Contacto</a>
       <a id="footWa" href="#contacto" target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a>
     </nav>

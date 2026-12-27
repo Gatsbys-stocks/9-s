@@ -9,11 +9,13 @@ const CONTACT = {
 };
 
 // Servicios del formulario: el valor del <select> → cómo se nombra en el mensaje de WhatsApp
+// (planes y precios: guía interna de 9's, v1.1)
 const SERVICES = {
-  informativa: 'una web informativa',
-  whatsapp: 'una web con citas por WhatsApp',
-  reservas: 'una web con reservas online',
-  tienda: 'una tienda online o un sistema a medida',
+  informativa: 'la web informativa',
+  basica: 'la web básica con WhatsApp',
+  profesional: 'la web profesional con reservas y panel',
+  personalizada: 'una web personalizada (tienda, catálogo o sistema)',
+  otro: 'otro servicio digital (reservas, TPV, cobros, gestión de clientes o catálogo)',
   nose: '',                  // «Aún no lo sé»
 };
 
@@ -62,15 +64,29 @@ CONTACT.legal.forEach(({ label, href }) => {
   footLinks.append(a);
 });
 
-/* ---------- scroll: nav, progress bar, floating WhatsApp ---------- */
-const navEl = $('.nav'), bar = $('#progressBar'), waBtn = $('#waBtn');
+/* ---------- scroll: nav, barra de progreso, WhatsApp flotante, palabra gigante y pasos ---------- */
+const navEl = $('.nav'), bar = $('#progressBar'), waBtn = $('#waBtn'), giant = $('#giantWord'), steps = $('#steps');
+let ticking = false;
 function onScroll() {
+  ticking = false;
   navEl.classList.toggle('scrolled', scrollY > 24);
   waBtn.classList.toggle('show', scrollY > 500);
   const max = document.documentElement.scrollHeight - innerHeight;
   bar.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+  if (reduceMotion) return;
+  // «Precios» gigante: se desliza en horizontal al pasar por la sección
+  const pr = giant.parentElement.getBoundingClientRect();
+  if (pr.bottom > 0 && pr.top < innerHeight) {
+    const k = (innerHeight - pr.top) / (innerHeight + pr.height); // 0 → 1
+    giant.style.transform = `translateX(${(0.5 - k) * 18}%)`;
+  }
+  // línea de progreso de «Cómo trabajamos»
+  const sr = steps.getBoundingClientRect();
+  steps.style.setProperty('--p', Math.max(0, Math.min(1, (innerHeight * .85 - sr.top) / (sr.height + innerHeight * .3))).toFixed(3));
 }
-addEventListener('scroll', onScroll, { passive: true }); onScroll();
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+onScroll();
+if (reduceMotion) steps.style.setProperty('--p', 1);
 
 /* ---------- reveal on scroll ---------- */
 if ('IntersectionObserver' in window) {
@@ -83,7 +99,7 @@ document.addEventListener('focusin', e => { const r = e.target.closest?.('.rv');
 /* ---------- cursor shine on glass cards ---------- */
 if (matchMedia('(hover:hover)').matches) {
   addEventListener('pointermove', e => {
-    const el = e.target.closest && e.target.closest('.card, .idea, .commit, .work');
+    const el = e.target.closest && e.target.closest('.plan, .tile, .idea, .step, .work');
     if (!el) return;
     const r = el.getBoundingClientRect();
     el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
@@ -91,7 +107,7 @@ if (matchMedia('(hover:hover)').matches) {
   }, { passive: true });
 }
 
-/* ---------- hero: typed code, bubble, head tilt ---------- */
+/* ---------- terminal (bento), bocadillo y giro de cabeza de Debug ---------- */
 const typedLines = [
   '<span class="c">// 9’s · webs y sistemas a medida</span>',
   '<span class="k">const</span> equipo = <span class="s">"9’s"</span>;',
@@ -104,9 +120,9 @@ const typedLines = [
   '  cafe: <span class="k">Infinity</span>',
   '});',
 ];
-(function typeHero() {
+(function typeCode() {
   const out = $('#typed'), full = typedLines.join('\n');
-  if (reduceMotion) { out.innerHTML = full; return; } // texto fijo, propio (no viene del usuario)
+  if (reduceMotion || !('IntersectionObserver' in window)) { out.innerHTML = full; return; } // texto fijo, propio (no viene del usuario)
   let i = 0;
   const tick = () => {
     if (i >= full.length) return;
@@ -117,8 +133,22 @@ const typedLines = [
     out.innerHTML = part + '</span>'.repeat(Math.max(0, opens - closes));
     setTimeout(tick, full[i - 1] === '\n' ? 180 : 26 + Math.random() * 30);
   };
-  setTimeout(tick, 700);
+  // empieza a escribir cuando el terminal entra en pantalla
+  const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { io.disconnect(); setTimeout(tick, 300); } }, { threshold: .4 });
+  io.observe(out);
 })();
+
+/* ---------- precios: el número cuenta hasta su valor al aparecer ---------- */
+if (!reduceMotion && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    io.unobserve(en.target);
+    const el = en.target, to = +el.dataset.count, t0 = performance.now(), dur = 1100;
+    const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e); if (k < 1) requestAnimationFrame(step); };
+    el.textContent = '0'; requestAnimationFrame(step);
+  }), { threshold: .6 });
+  $$('.num[data-count]').forEach(n => io.observe(n));
+}
 
 if (!reduceMotion) {
   const sayings = ['// compilando café…', '// git push --force (jamás)', '// npm install paciencia', '// 0 errores, 0 warnings', '// funciona en nuestra máquina ✓', '// pidiendo más café…'];
