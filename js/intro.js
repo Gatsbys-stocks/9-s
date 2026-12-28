@@ -1,6 +1,6 @@
 /* Introducción de marca de 9’s: Debug, el mapache, entra caminando, escupe la «s» y se convierte en el logo.
    Es la misma animación del agente de 9’s, reescrita sin librerías (la CSP solo permite scripts propios).
-   Sale una vez por pestaña (sessionStorage, ver js/boot.js). Se salta con «Saltar», tocando la pantalla o con Esc.
+   Sale cada vez que se abre o se recarga la portada (ver js/boot.js). Se salta con «Saltar», tocando la pantalla o con Esc.
    Si algo falla, la CSS la oculta sola a los pocos segundos: nunca bloquea la web. */
 (function () {
   const html = document.documentElement;
@@ -219,8 +219,8 @@
     }
   }
 
-  // Los trazados (≈45 kB comprimidos) se piden aparte; si tardan demasiado, se entra directamente a la web.
-  const slow = setTimeout(() => finish(true), 2500);
+  // Los trazados (≈45 kB comprimidos) se precargan desde el <head>; si aun así tardan demasiado, se entra directamente a la web.
+  const slow = setTimeout(() => finish(true), 6000);
   const s = document.createElement('script');
   s.src = 'js/intro-data.js';
   s.onload = () => { clearTimeout(slow); start(); };
