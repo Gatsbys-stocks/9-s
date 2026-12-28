@@ -13,6 +13,8 @@ const CONTACT = {
 const SERVICES = {
   informativa: 'la web informativa (140 € + IVA)',
   whatsapp: 'la web con WhatsApp (180 € + IVA)',
+  profesional: 'la web profesional (220 € + IVA y 24 €/mes de mantenimiento)',
+  personalizada: 'la web personalizada (260 € + IVA y 38 €/mes de mantenimiento)',
   medida: 'una web o un sistema a medida (desde 350 € + IVA)',
   otro: 'un encargo suelto (reservas, TPV, cobros, gestión de clientes o catálogo)',
   nose: '',                  // «Aún no lo sé»
