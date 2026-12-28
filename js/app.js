@@ -11,11 +11,10 @@ const CONTACT = {
 // Servicios del formulario: el valor del <select> → cómo se nombra en el mensaje de WhatsApp
 // (planes y precios: guía interna de 9's, v1.1)
 const SERVICES = {
-  informativa: 'la web informativa',
-  basica: 'la web básica con WhatsApp',
-  profesional: 'la web profesional con reservas y panel',
-  personalizada: 'una web personalizada (tienda, catálogo o sistema)',
-  otro: 'otro servicio digital (reservas, TPV, cobros, gestión de clientes o catálogo)',
+  informativa: 'la web informativa (140 € + IVA)',
+  whatsapp: 'la web con WhatsApp (180 € + IVA)',
+  medida: 'una web o un sistema a medida (desde 350 € + IVA)',
+  otro: 'un encargo suelto (reservas, TPV, cobros, gestión de clientes o catálogo)',
   nose: '',                  // «Aún no lo sé»
 };
 
@@ -114,7 +113,7 @@ const typedLines = [
   '',
   '<span class="k">const</span> web = <span class="k">await</span> <span class="f">Debug</span>.<span class="f">construir</span>({',
   '  negocio: <span class="s">"el tuyo"</span>,',
-  '  plan: <span class="s">"básica"</span>,',
+  '  plan: <span class="s">"con WhatsApp"</span>,',
   '  citas: <span class="s">"whatsapp"</span>,',
   '  movil: <span class="k">true</span>,',
   '  plantillas: <span class="k">false</span>,',
