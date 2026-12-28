@@ -62,8 +62,12 @@ strong { font-weight: 600; color: var(--t); }
 .nav .wrap { width: 100%; padding: 0 10px 0 16px; }
 .nav__in { display: flex; align-items: center; justify-content: space-between; height: 58px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 1.5rem; letter-spacing: -.05em; }
-.logo img { width: 40px; height: auto; padding: 4px 5px; background: var(--silver); border-radius: 12px; box-shadow: inset 0 1px 0 #fff; transition: transform .35s var(--ease); }
-.logo:hover img { transform: rotate(-10deg) scale(1.08); }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.logo__mark { display: block; height: 32px; width: auto; color: #f1f3f6; overflow: visible; transition: transform .35s var(--ease), filter .35s; }
+.logo:hover .logo__mark { transform: rotate(-4deg) scale(1.06); filter: drop-shadow(0 0 10px rgba(32, 211, 75, .35)); }
+/* mientras el logo de la introducción vuela hasta aquí, el del menú espera */
+.intro .logo__mark, .intro-leaving .logo__mark { opacity: 0; }
+.foot__logo { height: 1.25em; width: auto; vertical-align: -.28em; color: #f1f3f6; }
 .nav__links { display: flex; align-items: center; gap: 2px; }
 .nav__links a:not(.btn) { text-decoration: none; font-weight: 500; font-size: .92rem; padding: 8px 14px; border-radius: 999px; color: var(--t2); transition: background .2s, color .2s; }
 .nav__links a:not(.btn):hover, .nav__links a[aria-current="true"] { background: rgba(255, 255, 255, .08); color: #fff; }
@@ -534,18 +538,25 @@ strong { font-weight: 600; color: var(--t); }
 .intro body { overflow: hidden; }
 .intro .intro-screen, .intro-leaving .intro-screen {
   position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; cursor: pointer;
-  background: radial-gradient(55% 45% at 50% 42%, rgba(130, 155, 230, .14), transparent 70%), var(--bg);
   transition: opacity .55s ease, visibility 0s linear .55s;
   /* red de seguridad sin JS: si algo falla, la capa desaparece sola */
   animation: intro-failsafe .4s ease 9s forwards;
 }
-.intro-screen::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+/* fondo y rejilla en capas propias: al final se funden mientras el logo vuela al menú */
+.intro-screen::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(55% 45% at 50% 42%, rgba(130, 155, 230, .14), transparent 70%), var(--bg); transition: opacity .6s ease .1s; }
+.intro-screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; transition: opacity .3s ease;
   background-image: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
   background-size: 56px 56px; -webkit-mask-image: radial-gradient(60% 55% at 50% 45%, #000, transparent 75%); mask-image: radial-gradient(60% 55% at 50% 45%, #000, transparent 75%); }
 .intro-screen.intro--out { opacity: 0; visibility: hidden; }
 .intro-screen.intro--fast { transition-duration: .25s, 0s; transition-delay: 0s, .25s; }
+/* salida con vuelo: la capa no se funde entera, solo el fondo; el logo viaja hasta el menú */
+.intro-screen.intro--fly { opacity: 1; visibility: visible; pointer-events: none; }
+.intro--fly::before, .intro--fly::after, .intro--fly .intro__boot, .intro--fly .intro__skip, .intro--fly .intro__tag, .intro--fly .intro__sparks, .intro--fly .intro__ring { opacity: 0; transition: opacity .3s ease; }
+.intro--fly::before { transition: opacity .6s ease .1s; }
+.intro--fly .intro__svg { transition: transform .75s cubic-bezier(.65, 0, .25, 1); }
 @keyframes intro-failsafe { to { opacity: 0; visibility: hidden; } }
-.intro__svg { position: relative; z-index: 1; width: min(96vw, 880px); height: auto; aspect-ratio: 640 / 360; overflow: visible; opacity: 0; transition: opacity .25s; }
+.intro__svg { position: relative; z-index: 1; width: min(96vw, 880px); height: auto; aspect-ratio: 640 / 360; overflow: visible; opacity: 0; transition: opacity .25s; transform-origin: 0 0; }
 .intro--ready .intro__svg { opacity: 1; }
 .intro__ink { fill: #f1f3f6; }
 .intro__green { fill: #20d34b; }
