@@ -164,6 +164,8 @@ strong { font-weight: 600; color: var(--t); }
 .js .hero__lead { animation-delay: .35s; } .js .hero__cta { animation-delay: .5s; } .js .hero__facts { animation-delay: .65s; }
 @keyframes wordIn { to { opacity: 1; transform: none; filter: none; } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+/* mientras sale la introducción del mapache, la portada espera y entra justo al terminar */
+.intro .hero__title .w, .intro .hero__pill, .intro .hero__lead, .intro .hero__cta, .intro .hero__facts { animation-play-state: paused; }
 .boxed { position: relative; display: inline-block; padding: 0 .14em; border: 1px solid rgba(255, 255, 255, .55); text-shadow: none;
   background: linear-gradient(180deg, #ffffff 0%, #b9c0cc 55%, #eef1f5 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .boxed::before { content: ""; position: absolute; inset: -4px; pointer-events: none;
@@ -526,3 +528,40 @@ strong { font-weight: 600; color: var(--t); }
   .form { padding: 18px; }
   .form select { font-size: .84rem; padding-left: 12px; padding-right: 32px; background-position: right 12px center, 0 0; }
 }
+
+/* ───────── Introducción: Debug entra, escupe la «s» y se convierte en el logo (js/intro.js) ───────── */
+.intro-screen { display: none; }
+.intro body { overflow: hidden; }
+.intro .intro-screen, .intro-leaving .intro-screen {
+  position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; cursor: pointer;
+  background: radial-gradient(55% 45% at 50% 42%, rgba(130, 155, 230, .14), transparent 70%), var(--bg);
+  transition: opacity .55s ease, visibility 0s linear .55s;
+  /* red de seguridad sin JS: si algo falla, la capa desaparece sola */
+  animation: intro-failsafe .4s ease 9s forwards;
+}
+.intro-screen::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+  background-size: 56px 56px; -webkit-mask-image: radial-gradient(60% 55% at 50% 45%, #000, transparent 75%); mask-image: radial-gradient(60% 55% at 50% 45%, #000, transparent 75%); }
+.intro-screen.intro--out { opacity: 0; visibility: hidden; }
+.intro-screen.intro--fast { transition-duration: .25s, 0s; transition-delay: 0s, .25s; }
+@keyframes intro-failsafe { to { opacity: 0; visibility: hidden; } }
+.intro__svg { position: relative; z-index: 1; width: min(96vw, 880px); height: auto; aspect-ratio: 640 / 360; overflow: visible; opacity: 0; transition: opacity .25s; }
+.intro--ready .intro__svg { opacity: 1; }
+.intro__ink { fill: #f1f3f6; }
+.intro__green { fill: #20d34b; }
+.intro__ring { fill: none; stroke: #20d34b; stroke-width: 1.2; }
+.intro__sparks, .intro__alert { fill: none; stroke: #f1f3f6; stroke-linecap: round; }
+.intro__sparks { stroke-width: 2.4; }
+.intro__alert { stroke-width: 5; }
+.intro__shadow { fill: #000; opacity: .55; }
+.intro__tag { font-family: var(--mono); font-size: 11px; letter-spacing: .28em; text-transform: uppercase; fill: var(--t2); }
+.intro__boot { position: absolute; z-index: 1; left: max(20px, env(safe-area-inset-left)); bottom: max(22px, env(safe-area-inset-bottom)); margin: 0;
+  font-family: var(--mono); font-size: .74rem; color: var(--t3); letter-spacing: .04em; }
+.intro__boot b { color: #20d34b; font-weight: 500; }
+.intro__boot i { display: inline-block; width: .55em; height: 1.05em; margin-left: 3px; vertical-align: -2px; background: var(--t2); animation: intro-caret 1s steps(1) infinite; }
+@keyframes intro-caret { 50% { opacity: 0; } }
+.intro__skip { position: absolute; z-index: 2; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
+  min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, .04); color: var(--t2);
+  font: 500 .8rem var(--display); letter-spacing: .02em; cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+.intro__skip:hover, .intro__skip:focus-visible { color: #fff; border-color: rgba(255, 255, 255, .4); background: rgba(255, 255, 255, .08); }
+@media (max-width: 760px) { .intro__svg { width: 122vw; } .intro__boot { display: none; } }

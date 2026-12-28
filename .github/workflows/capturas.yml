@@ -1,0 +1,47 @@
+# Cada día vuelve a sacar las capturas de «Algunos de nuestros trabajos» desde las webs publicadas
+# y, si alguna web ha cambiado, sube la captura nueva (GitHub Pages publica el cambio solo).
+# También se puede lanzar a mano: pestaña Actions → «Actualizar capturas de trabajos» → Run workflow.
+name: Actualizar capturas de trabajos
+
+on:
+  schedule:
+    - cron: "17 4 * * *" # cada día, de madrugada (hora UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: capturas
+  cancel-in-progress: false
+
+jobs:
+  capturas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar el navegador de capturas
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+
+      - name: Sacar las capturas
+        run: node scripts/capturas.mjs
+
+      - name: Subir las capturas nuevas
+        run: |
+          git add img/trabajos index.html
+          if git diff --cached --quiet; then
+            echo "Ninguna captura ha cambiado."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capturas de trabajos actualizadas desde las webs publicadas"
+          git push
