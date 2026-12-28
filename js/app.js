@@ -90,10 +90,18 @@ onScroll();
 if (reduceMotion) steps.style.setProperty('--p', 1);
 
 /* ---------- reveal on scroll ---------- */
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .05, rootMargin: '0px 0px -40px 0px' });
-  $$('.rv').forEach(el => io.observe(el));
-} else $$('.rv').forEach(el => el.classList.add('in'));
+// Si está la introducción del mapache (js/intro.js), la portada se anima cuando termina.
+function startReveals() {
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .05, rootMargin: '0px 0px -40px 0px' });
+    $$('.rv').forEach(el => io.observe(el));
+  } else $$('.rv').forEach(el => el.classList.add('in'));
+}
+if (document.documentElement.classList.contains('intro')) {
+  document.addEventListener('intro:done', startReveals, { once: true });
+  // por si la intro no llegara a cargarse: se quita sola y la web queda usable igualmente
+  setTimeout(() => { if (document.documentElement.classList.contains('intro')) { document.documentElement.classList.remove('intro'); document.getElementById('intro')?.remove(); startReveals(); } }, 9500);
+} else startReveals();
 // si alguien llega con el teclado a algo aún oculto, se muestra
 document.addEventListener('focusin', e => { const r = e.target.closest?.('.rv'); if (r) r.classList.add('in'); });
 
