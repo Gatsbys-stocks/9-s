@@ -18,13 +18,37 @@
     if (finished) return;
     finished = true;
     cancelAnimationFrame(raf);
-    root.classList.add('intro--out');
+    // Al terminar sola, el logo vuela hasta su sitio en el menú; si se salta, la capa solo se funde.
+    let fly = false;
+    if (!fast && !reduced) { root.classList.add('intro--fly'); fly = flyToNav(); if (!fly) root.classList.remove('intro--fly'); }
+    if (!fly) root.classList.add('intro--out');
     if (fast) root.classList.add('intro--fast');
-    // La portada empieza a entrar mientras la capa se funde.
+    // La portada empieza a entrar mientras tanto.
     html.classList.add('intro-leaving');
     html.classList.remove('intro');
     document.dispatchEvent(new Event('intro:done'));
-    setTimeout(() => { root.remove(); html.classList.remove('intro-leaving'); }, fast ? 260 : 560);
+    setTimeout(() => { root.remove(); html.classList.remove('intro-leaving'); }, fast ? 260 : fly ? 780 : 560);
+  }
+
+  /* Mueve y encoge el dibujo para que el logo grande quede exactamente encima del logo del menú. */
+  function flyToNav() {
+    const nav = document.getElementById('navLogo');
+    if (!nav || !parts) return false;
+    const T = nav.getBoundingClientRect();
+    if (!T.width || T.bottom < 0) return false;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const e of [parts.nine, parts.apos, parts.s, parts.dot]) {
+      const r = e.getBoundingClientRect();
+      x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom);
+    }
+    const S = svg.getBoundingClientRect();
+    if (!(x1 > x0)) return false;
+    const k = T.width / (x1 - x0);
+    const tx = T.left - S.left - (x0 - S.left) * k;
+    const ty = T.top - S.top - (y0 - S.top) * k;
+    svg.getBoundingClientRect(); // fija el punto de partida antes de la transición
+    svg.style.setProperty('transform', `translate(${tx}px, ${ty}px) scale(${k})`);
+    return true;
   }
   root.addEventListener('click', () => finish(true));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') finish(true); });
@@ -33,7 +57,7 @@
   const LOGO_SCALE = 2.4, LOGO_X = 320 - 128 * LOGO_SCALE, LOGO_Y = 180 - 128 * LOGO_SCALE, LOGO_SHIFT = 64;
   const LOOP = { x: 76, y: 112 };
   const GROUND = 272, ANCHOR_X = 255, MOUTH = { x: 58, y: -112 };
-  const END = reduced ? 1.5 : 5.75;
+  const END = reduced ? 1.5 : 5.4;
 
   /* ───────── Curvas de aceleración ───────── */
   const E = {
@@ -98,7 +122,7 @@
 
     const shiftG = el('g', {}, svg);
     const logo = el('g', { transform: `translate(${LOGO_X} ${LOGO_Y}) scale(${LOGO_SCALE})` }, shiftG);
-    el('path', { d: paths.nine, class: 'intro__ink', 'fill-rule': 'evenodd' }, el('g', { 'clip-path': 'url(#intro-reveal)' }, logo));
+    const nine = el('path', { d: paths.nine, class: 'intro__ink', 'fill-rule': 'evenodd' }, el('g', { 'clip-path': 'url(#intro-reveal)' }, logo));
     const apos = el('path', { d: paths.apostrophe, class: 'intro__ink', 'fill-rule': 'evenodd' }, logo);
     const s = el('path', { d: paths.s, class: 'intro__ink', 'fill-rule': 'evenodd' }, logo);
     const dot = el('path', { d: paths.dot, class: 'intro__green' }, logo);
@@ -128,7 +152,7 @@
     T.sR = [[2.6, 0, -40, -40], [2.6, .32, -40, 14, E.p1o], [2.92, .24, 14, -3, E.p1i], [3.16, .18, -3, 0, E.back(2.2)]];
     T.sO = [[2.6, 0, 0, 1]];
 
-    parts = { reveal, shiftG, apos, s, c, dot, ring, sparks, tag, coon, fr, alert, pose: 2 };
+    parts = { reveal, shiftG, nine, apos, s, c, dot, ring, sparks, tag, coon, fr, alert, pose: 2 };
   }
 
   const scaleAround = (x, y, k) => `translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})`;
