@@ -576,3 +576,64 @@ strong { font-weight: 600; color: var(--t); }
   font: 500 .8rem var(--display); letter-spacing: .02em; cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
 .intro__skip:hover, .intro__skip:focus-visible { color: #fff; border-color: rgba(255, 255, 255, .4); background: rgba(255, 255, 255, .08); }
 @media (max-width: 760px) { .intro__svg { width: 122vw; } .intro__boot { display: none; } }
+
+/* ───────── Animaciones tipo referencia (js/motion.js) ───────── */
+/* 1 · palabra que cambia dentro del recuadro de la portada, con cursor «9’s» */
+.boxed { background: none; color: inherit; -webkit-background-clip: border-box; background-clip: border-box; vertical-align: top; }
+.boxed__stage { position: relative; display: inline-block; overflow: hidden; vertical-align: top; white-space: nowrap; padding-bottom: .06em; margin-bottom: -.06em;
+  transition: width .6s cubic-bezier(.7, 0, .2, 1); }
+.boxed__w { display: inline-block; white-space: nowrap;
+  background: linear-gradient(180deg, #ffffff 0%, #b9c0cc 55%, #eef1f5 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  transition: transform .6s cubic-bezier(.7, 0, .2, 1), opacity .45s ease, filter .45s ease; }
+.boxed__w--out { position: absolute; left: 0; top: 0; transform: translateY(-85%); opacity: 0; filter: blur(8px); }
+.boxed__w--in { transform: translateY(85%); opacity: 0; filter: blur(8px); transition: none; }
+.boxed__measure { position: absolute; visibility: hidden; left: 0; top: 0; }
+.cursor9 { position: absolute; left: calc(100% - 3px); top: calc(100% - 7px); display: flex; align-items: flex-start; gap: 2px; pointer-events: none; opacity: 0; transform: translate(10px, 10px);
+  transition: opacity .5s ease, transform .5s var(--ease); font-size: 1rem; letter-spacing: 0; }
+.cursor9 svg { width: 16px; height: 20px; fill: #20d34b; stroke: #062b10; stroke-width: 1; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .5)); }
+.cursor9 b::after { content: "9’s"; }
+.cursor9 b { margin-top: 14px; padding: 2px 8px; border-radius: 999px 999px 999px 4px; background: #20d34b; color: #04170a; font: 600 .72rem var(--mono); letter-spacing: .02em; white-space: nowrap; }
+.boxed--live .cursor9 { opacity: 1; transform: none; }
+.boxed--tap .cursor9 { animation: cursor9-tap .6s var(--ease); }
+@keyframes cursor9-tap { 0% { transform: translate(-16px, -8px); } 45% { transform: translate(2px, 1px) scale(.9); } 100% { transform: none; } }
+@media (max-width: 760px) { .cursor9 { left: calc(100% - 6px); top: calc(100% - 8px); } .cursor9 b { font-size: .64rem; padding: 1px 6px; margin-top: 12px; } }
+
+/* 2 · títulos de sección que suben línea a línea desde detrás de una máscara */
+.js .lines .ln { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.js .lines .ln__i { display: block; transform: translateY(108%) rotate(2.5deg); transform-origin: 0 100%;
+  transition: transform 1.05s cubic-bezier(.2, .7, .1, 1); transition-delay: calc(var(--d, 0s) + .08s + var(--li, 0) * .13s); }
+.js .in .lines .ln__i { transform: none; }
+.js .sec__head.rv { filter: none; transform: none; }
+
+/* 3 · muro infinito e inclinado con las capturas de los trabajos */
+.wall { position: relative; width: 100vw; margin: 8px 0 56px calc(50% - 50vw); height: clamp(260px, 30vw, 420px); overflow: hidden; perspective: 1400px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.wall::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(var(--bg), transparent 22%, transparent 78%, var(--bg)); }
+.wall__in { position: absolute; left: 50%; top: 50%; display: grid; gap: 16px; width: 150vw; transform: translate(-50%, -50%) rotateX(22deg) rotateZ(-7deg); transform-style: preserve-3d; }
+.wall__row { overflow: visible; }
+.wall__track { display: flex; gap: 16px; width: max-content; animation: wall-run 60s linear infinite; animation-play-state: paused; }
+.wall__row--rev .wall__track { animation-direction: reverse; animation-duration: 70s; }
+.wall--on .wall__track { animation-play-state: running; }
+.wall:hover .wall__track { animation-play-state: paused; }
+.wall__card { flex: none; width: clamp(120px, 11vw, 170px); aspect-ratio: 390 / 470; border-radius: 16px; overflow: hidden; border: 1px solid var(--line-2);
+  background: #0c0e11; box-shadow: 0 24px 40px -20px rgba(0, 0, 0, .9); }
+.wall__card--wide { width: clamp(190px, 17vw, 260px); }
+.wall__card img { width: 100%; height: 100%; object-fit: cover; object-position: top; filter: saturate(.9) brightness(.82); transition: filter .4s; }
+.wall__card:hover img { filter: none; }
+@keyframes wall-run { to { transform: translateX(-50%); } }
+@media (max-width: 760px) { .wall { height: 230px; margin-bottom: 36px; } .wall__in { gap: 10px; width: 220vw; } .wall__track { gap: 10px; } .wall__card { width: 104px; border-radius: 12px; } .wall__card--wide { width: 160px; } }
+
+/* 4 · las tarjetas de trabajos entran como una baraja: suben girando y se asientan una tras otra */
+.js .works .work.rv:not(.in) { transform: translateY(80px) rotate(var(--rot, -3deg)) scale(.94); }
+.js .works .work.rv { transform-origin: 50% 100%; transition-duration: 1s, 1.1s, .9s; }
+.works .work:nth-child(even) { --rot: 3deg; }
+.works .work:nth-child(2) { --d: .12s; } .works .work:nth-child(4) { --d: .1s; } .works .work:nth-child(5) { --d: .12s; }
+.js .works .work.rv:not(.in) .work__phone img, .js .works .work.rv:not(.in) .work__tablet img { transform: scale(1.12); }
+.works .work__phone img, .works .work__tablet img { transition: transform 1.4s cubic-bezier(.2, .7, .1, 1) .15s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wall__track { animation: none; }
+  .js .lines .ln__i, .js .works .work.rv:not(.in) { transform: none; }
+  .cursor9 { display: none; }
+}
