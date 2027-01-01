@@ -83,7 +83,10 @@ Necesitas [Node.js](https://nodejs.org) 18 o superior (no se instala nada más):
 ```bash
 npm start          # abre http://localhost:5173
 npm run check      # comprobaciones de seguridad y calidad
+npm run versiones  # actualiza los ?v= de CSS/JS tras cambiarlos (check avisa si falta)
 ```
+
+Los CSS, JS y las capas de Debug se enlazan con `?v=<huella>`: así, al publicar un cambio, los navegadores descargan la versión nueva al momento en vez de usar la copia guardada en caché (GitHub Pages la guarda 10 minutos).
 
 También puedes abrir `index.html` directamente con doble clic.
 
