@@ -91,4 +91,38 @@
       else wall.classList.add('wall--on');
     }
   }
+
+  /* ───────── 4 · Debug animado: parpadea y mira ───────── */
+  // La cola, la oreja y la respiración van por CSS; aquí los ojos: siguen el ratón (o miran alrededor en el móvil) y parpadean a ratos.
+  const deb = $('#heroRaccoon.deb');
+  if (deb && !reduce) {
+    const set = (x, y) => { deb.style.setProperty('--px', x.toFixed(3)); deb.style.setProperty('--py', y.toFixed(3)); };
+    const blink = () => { deb.classList.add('deb--blink'); setTimeout(() => deb.classList.remove('deb--blink'), 130); };
+    const blinkLoop = () => setTimeout(() => {
+      if (!document.hidden) { blink(); if (Math.random() < .25) setTimeout(blink, 260); }   // a veces, doble parpadeo
+      blinkLoop();
+    }, 2200 + Math.random() * 3800);
+    afterIntro(blinkLoop);
+
+    if (matchMedia('(pointer: fine)').matches) {
+      let raf = 0, ex = 0, ey = 0;
+      addEventListener('pointermove', e => {
+        ex = e.clientX; ey = e.clientY;
+        if (!raf) raf = requestAnimationFrame(() => {
+          raf = 0;
+          const r = deb.getBoundingClientRect(), cx = r.left + r.width * .62, cy = r.top + r.height * .3;
+          const dx = (ex - cx) / (innerWidth * .4), dy = (ey - cy) / (innerHeight * .5);
+          set(Math.max(-1, Math.min(1, dx)), Math.max(0, Math.min(1, dy)));
+        });
+      }, { passive: true });
+      document.addEventListener('pointerleave', () => set(0, 0));
+    } else {
+      // en el móvil mira a un lado y a otro, y de vez en cuando hacia abajo (al botón)
+      const looks = [[0, 0], [-1, .2], [1, .1], [0, 1], [.6, 0], [-.5, .6]];
+      const wander = () => setTimeout(() => { if (!document.hidden) { const l = looks[Math.floor(Math.random() * looks.length)]; set(l[0], l[1]); } wander(); }, 1800 + Math.random() * 2600);
+      afterIntro(wander);
+    }
+    // al pulsar sobre Debug, parpadea y mueve la oreja
+    deb.addEventListener('pointerdown', () => { blink(); const o = $('.deb__oreja', deb); o.style.setProperty('animation', 'none'); void o.offsetWidth; o.style.setProperty('animation', 'deb-ear 1.6s ease-in-out -1.35s'); setTimeout(() => o.style.removeProperty('animation'), 320); });
+  }
 })();

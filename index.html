@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="css/styles.css">
 <script src="js/boot.js"></script>
 <link rel="preload" href="js/intro-data.js" as="script">
+<link rel="preload" href="img/debug/cuerpo.webp" as="image" type="image/webp">
 </head>
 <body>
 
@@ -128,7 +129,15 @@
           <i class="pedestal__glow" aria-hidden="true"></i>
           <i class="pedestal__plate" aria-hidden="true"></i>
           <i class="pedestal__floor" aria-hidden="true"></i>
-          <img class="hero-raccoon" id="heroRaccoon" src="img/hero.png" alt="Debug, el mapache mascota de 9’s, sentado y con cara de pocos amigos" width="729" height="916">
+          <div class="hero-raccoon deb" id="heroRaccoon" role="img" aria-label="Debug, el mapache mascota de 9’s, sentado y con cara de pocos amigos">
+            <div class="deb__in">
+              <img class="deb__l deb__cola" src="img/debug/cola.webp" alt="" width="729" height="916">
+              <img class="deb__l deb__oreja" src="img/debug/oreja.webp" alt="" width="729" height="916">
+              <img class="deb__l" src="img/debug/cuerpo.webp" alt="" width="729" height="916">
+              <span class="deb__ojo deb__ojo--l"><i class="deb__pupila"></i><i class="deb__parpado"></i></span>
+              <span class="deb__ojo deb__ojo--r"><i class="deb__pupila"></i><i class="deb__parpado"></i></span>
+            </div>
+          </div>
         </div>
         <div class="bubble" id="bubble" aria-hidden="true">// compilando café…</div>
       </div>

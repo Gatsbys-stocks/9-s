@@ -637,3 +637,24 @@ strong { font-weight: 600; color: var(--t); }
   .js .lines .ln__i, .js .works .work.rv:not(.in) { transform: none; }
   .cursor9 { display: none; }
 }
+
+/* ───────── Debug animado en la portada (capas en img/debug/, movimiento en js/motion.js) ───────── */
+.hero-raccoon.deb { aspect-ratio: 729 / 916; }
+.deb__in { position: absolute; inset: 0; transform-origin: 50% 100%; animation: deb-breathe 3.8s ease-in-out infinite; }
+.deb__l { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; -webkit-user-drag: none; user-select: none; }
+.deb__cola { transform-origin: 23.3% 69.9%; animation: deb-tail 4.6s ease-in-out infinite; }
+.deb__oreja { transform-origin: 85.3% 12.6%; animation: deb-ear 7.3s ease-in-out infinite 1.2s; }
+.deb__ojo { position: absolute; overflow: hidden; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.deb__ojo--l { left: 47.87%; top: 27.73%; width: 8.92%; height: 4.8%; -webkit-mask-image: url(../img/debug/ojo-l.png); mask-image: url(../img/debug/ojo-l.png); }
+.deb__ojo--r { left: 70.78%; top: 28.38%; width: 8.78%; height: 4.59%; -webkit-mask-image: url(../img/debug/ojo-r.png); mask-image: url(../img/debug/ojo-r.png); }
+.deb__pupila { position: absolute; top: -16%; width: 31%; height: 62%; border-radius: 50%; background: #0b0b0b;
+  transform: translate(calc(var(--px, 0) * 62%), calc(var(--py, 0) * 20%)); transition: transform .28s cubic-bezier(.3, .7, .2, 1); }
+.deb__ojo--l .deb__pupila { left: 46%; }
+.deb__ojo--r .deb__pupila { left: 37.5%; height: 65%; }
+.deb__parpado { position: absolute; inset: -12% -6%; background: #121212; transform: scaleY(0); transform-origin: 50% 0; transition: transform .07s ease-in; }
+.deb--blink .deb__parpado { transform: scaleY(1); transition-duration: .05s; }
+@keyframes deb-breathe { 50% { transform: scale(.996, 1.016); } }
+@keyframes deb-tail { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-3.4deg); } 62% { transform: rotate(2.6deg); } 80% { transform: rotate(-1deg); } }
+@keyframes deb-ear { 0%, 84%, 100% { transform: none; } 87% { transform: rotate(-11deg); } 90% { transform: rotate(2deg); } 92.5% { transform: rotate(-8deg); } 95.5% { transform: none; } }
+.intro .deb__in, .intro .deb__l { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .deb__in, .deb__l { animation: none; } .deb__pupila { transform: none; } }
