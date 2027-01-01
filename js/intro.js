@@ -222,7 +222,8 @@
   // Los trazados (≈45 kB comprimidos) se precargan desde el <head>; si aun así tardan demasiado, se entra directamente a la web.
   const slow = setTimeout(() => finish(true), 6000);
   const s = document.createElement('script');
-  s.src = 'js/intro-data.js';
+  const pre = document.querySelector('link[rel="preload"][href^="js/intro-data.js"]');
+  s.src = pre ? pre.getAttribute('href') : 'js/intro-data.js';   // misma URL (con ?v=) que la precarga
   s.onload = () => { clearTimeout(slow); start(); };
   s.onerror = () => { clearTimeout(slow); finish(true); };
   document.head.appendChild(s);

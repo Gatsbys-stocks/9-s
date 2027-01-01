@@ -66,6 +66,11 @@ const app = readFileSync(path.join(root, 'js/app.js'), 'utf8');
 if (/email:\s*''/.test(app)) warnings.push('js/app.js: CONTACT.email está vacío (es opcional)');
 if (!/whatsapp:\s*'\d{8,15}'/.test(app)) warnings.push('js/app.js: CONTACT.whatsapp no es un número válido (solo dígitos, con código de país)');
 
+// 5) Versiones de CSS/JS al día (si no, el navegador puede servir la copia vieja de la caché)
+const { versioned } = await import('./versiones.mjs');
+const idx = readFileSync(path.join(root, 'index.html'), 'utf8');
+if (versioned(idx) !== idx) errors.push('index.html: hay CSS/JS con la versión (?v=) desactualizada; ejecuta  npm run versiones');
+
 warnings.forEach(w => console.log('AVISO  ' + w));
 if (errors.length) {
   errors.forEach(e => console.error('ERROR  ' + e));
